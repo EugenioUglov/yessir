@@ -1,8 +1,4 @@
 class TextToSpeechSynthesizer {
-    constructor() {
-
-    }
-
     #language = 'en-US';
     #isSpeaking = false;
 

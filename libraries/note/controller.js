@@ -1,7 +1,5 @@
 class NoteController {
-    constructor({ view, noteSpeakerService }) {
-        this.noteSpeakerService = noteSpeakerService;
-
+    constructor({ view }) {
         this.#view = view;
 
         this.bindViewEvents();
@@ -44,11 +42,6 @@ class NoteController {
                     content.attr('contenteditable', 'true');
                     $('#btn_quick_update_actionBlock').show();
                 }, tags: ['quick', 'text', 'edit', 'change', 'update'], icon: 'https://img.icons8.com/?size=100&id=tQvI71EfIWy3&format=png'
-            },
-            {
-                key: 'listen', title: 'Read text aloud', action: () => {
-                    this.noteSpeakerService.speak();
-                }, tags: ['text', 'aloud', 'listen', 'speak', 'talk', 'tell'], icon: 'https://upload.wikimedia.org/wikipedia/commons/thumb/3/39/Font_Awesome_5_solid_volume-up.svg/800px-Font_Awesome_5_solid_volume-up.svg.png'
             },
             {
                 key: 'aligntexttoleft', title: 'Align text to left', action: () => {

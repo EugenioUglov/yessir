@@ -1,3 +1,6 @@
+// Voice recognition image: https://walkthechat.com/wp-content/uploads/2015/02/voice-recognition.jpg
+// Speech assistant image: https://images.assetsdelivery.com/compings_v2/rashadashurov/rashadashurov1911/rashadashurov191100457.jpg
+
 class VoiceRecognitionView {
     constructor() {
         

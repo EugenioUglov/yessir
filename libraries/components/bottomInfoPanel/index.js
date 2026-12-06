@@ -6,19 +6,18 @@
      * Returns controller in async.
      */
     class BottomInfoPanelBootstrapper {
-        // constructor({ projectAssetLoader, targetId }) {
-        //     // Return promise.
-        //     return this.init({ projectAssetLoader, targetId });
-        // }
-
         /**
          * 
          * @param {class, string, object} - targetid - id of the main html code. 
          * @returns 
          */
-        static async create({ projectAssetLoader, targetId }) {
-            // const projectAssetLoader = new projectAssetLoader(FEATURE_BASE_PATH);
-            projectAssetLoader.setBasePath({path: FEATURE_BASE_PATH});
+        static async create({ targetId }) {
+            await import("https://cdn.jsdelivr.net/npm/project-asset-loader/dist/project-asset-loader.umd.js");
+            const projectAssetLoader = new ProjectAssetLoader();
+            projectAssetLoader.setBasePath({ path: FEATURE_BASE_PATH });
+
+            // // const projectAssetLoader = new projectAssetLoader(FEATURE_BASE_PATH);
+            // projectAssetLoader.setBasePath({path: FEATURE_BASE_PATH});
 
             // const mustachePromise = projectAssetLoader.loadJavaScript('https://cdnjs.cloudflare.com/ajax/libs/mustache.js/0.1/mustache.min.js');
 
@@ -43,7 +42,7 @@
             const model = new BottomInfoPanelModel();
 
             const view = new BottomInfoPanelView({
-                domContainer: domContainer 
+                domContainer 
             });
 
             const controller = new BottomInfoPanelController({ 

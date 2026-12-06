@@ -1,5 +1,5 @@
 class ActionBlockWrapper {
-    constructor({actionBlockController, loginPanelController, modalBoxController, mapDataStructure, logsController, dialogWindow, modalLoadingController}) {
+    constructor({ actionBlockController, loginPanelController, modalBoxController, mapDataStructure, logsController, dialogWindow, modalLoadingController }) {
         this.#actionBlockController = actionBlockController;
         this.#loginPanelController = loginPanelController;
         this.#modalBoxController = modalBoxController;

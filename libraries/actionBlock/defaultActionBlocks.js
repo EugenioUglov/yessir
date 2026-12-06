@@ -56,14 +56,6 @@ class DefaultActionBlocks {
           imageURL:
             "https://pngimg.com/uploads/trash_can/trash_can_PNG18457.png",
         };
-
-        const actionBlock_open_speeh_assistant = {
-            title: 'Open speech assistant',
-            tags: 'Open speech assistant, voice recognition',
-            action: 'showHTML',
-            content: getContentActionBlockSpeechAssistant(),
-            imageURL: 'https://images.assetsdelivery.com/compings_v2/rashadashurov/rashadashurov1911/rashadashurov191100457.jpg'
-        };
     
         const actionBlock_open_data_storage_manager = {
           title: "Open Data Storage Manager",
@@ -91,14 +83,6 @@ class DefaultActionBlocks {
             "<script>yesSir.logsService.showContainerWithLogs()</script>",
           imageURL:
             "https://pbs.twimg.com/profile_banners/240696823/1528203940/1500x500",
-        };
-    
-        const actionBlock_voiceRecognitionSettings = {
-            title: 'Open voice recognition settings',
-            tags: 'voice recognition, default',
-            action: 'showHTML',
-            content: '<script>yesSir.voiceRecognitionService.showSettings()</script>',
-            imageURL: 'https://walkthechat.com/wp-content/uploads/2015/02/voice-recognition.jpg'
         };
 
         const actionBlock_login = {
@@ -134,13 +118,11 @@ class DefaultActionBlocks {
             actionBlock_open_file_manager,
             actionBlock_save_to_file,
             actionBlock_delete_all_actionBlocks,
-            // actionBlock_open_speeh_assistant,
             // actionBlock_login,
             actionBlock_get_from_database,
             actionBlock_save_to_database,
             // actionBlock_open_data_storage_manager,
             // actionBlock_logs,
-            // actionBlock_voiceRecognitionSettings
         ];
 
 
@@ -1007,10 +989,6 @@ class DefaultActionBlocks {
                 <script>
                 yesSir.actionBlockController.showSettingsToCreateActionBlock('showInfo');
                 yesSir.hashHandlers.setHashCreateNote();
-
-                // const dropdown_select_action = $('#settings_actionBlock_container').find('.dropdown_select_action');
-                // dropdown_select_action.val('showInfo');
-                // $('#title_action_descritption').text(yesSir.actionBlockController.model.getContentTypeDescriptionByActionEnum()[dropdown_select_action.val()]);
                 
                 voiceRecognitionForContent();
                 

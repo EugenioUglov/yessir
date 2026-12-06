@@ -1,8 +1,4 @@
 class ArrayManager {
-    constructor() {
-
-    }
-
     /**
      * Get items that repeats in 2 arrays.
      * @param {array} array1 

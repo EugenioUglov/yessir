@@ -1,8 +1,4 @@
 class InputDeviceManager {
-    constructor() {
-
-    }
-
     getKeyCodeByKeyName() {
         const keycodeByKeyname = {
             arrowDown: 40,

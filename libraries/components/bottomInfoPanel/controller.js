@@ -14,7 +14,7 @@ class BottomInfoPanelController {
     #view;
     #isPanelShowing = false;
 
-    showPanel(message, duration = 3000) {
+    show({ message, duration = 3000 }) {
         this.#model.addMessage({ message: message, duration: duration });
 
         if (this.#isPanelShowing) return false;
@@ -22,7 +22,7 @@ class BottomInfoPanelController {
         this.#showMessagesQueue();
     }
 
-    hidePanel() {
+    hide() {
         this.#view.hidePanel();
     }
 

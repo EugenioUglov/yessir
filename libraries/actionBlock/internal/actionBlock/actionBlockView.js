@@ -16,7 +16,7 @@ class ActionBlockView {
     this.dropdownManager = dropdownManager;
 
     const dropdownSelectActionForCreateContainer = $(
-      "#settings_actionBlock_container"
+      "#actionBlock_settings_container"
     ).find(".dropdown_select_action")[0];
     this.dropdownManager.setOptions(
       dropdownSelectActionForCreateContainer,
@@ -58,9 +58,9 @@ class ActionBlockView {
   updatePreview() {
     // // console.log('Update preview');
     const actionBlockPreview = {
-      title: $("#settings_actionBlock_container").find(".input_field_title")[0]
+      title: $("#actionBlock_settings_container").find(".input_field_title")[0]
         .value,
-      imageURL: $("#settings_actionBlock_container").find(
+      imageURL: $("#actionBlock_settings_container").find(
         ".input_field_image_URL"
       )[0].value,
     };
@@ -108,17 +108,17 @@ class ActionBlockView {
   showSettingsToCreateActionBlock(actionName) {
     $("#btn_close").show();
     $("#elements_to_create_action-block").show();
-    $("#settings_actionBlock_container").show();
+    $("#actionBlock_settings_container").show();
     $("#btn_create_actionBlock_with_automation").show();
     $("#btn_create_actionBlock").show();
     $(".btn_update_actionBlock").hide();
     $("#btn_delete_actionBlock").hide();
-    $("#settings_actionBlock_container").find(".input_field_title")[0].focus();
+    $("#actionBlock_settings_container").find(".input_field_title")[0].focus();
     $("#btn_back").show();
 
     if (actionName) {
       const settingsActionBlockContainer = $(
-        "#settings_actionBlock_container"
+        "#actionBlock_settings_container"
       );
       settingsActionBlockContainer
         .find(".dropdown_select_action")
@@ -134,7 +134,7 @@ class ActionBlockView {
   }
 
   showElementsToEditActionBlock(actionBlock) {
-    const settingsActionBlockContainer = $("#settings_actionBlock_container");
+    const settingsActionBlockContainer = $("#actionBlock_settings_container");
     let actionNameOfActionBlock = actionBlock.action;
     if (actionNameOfActionBlock === "showAlert")
       actionNameOfActionBlock = this.actionNameEnum.showInfo;
@@ -169,13 +169,13 @@ class ActionBlockView {
     settingsActionBlockContainer.find(".input_field_tags")[0].value = tags;
 
     // Set value dropdown.
-    $("#settings_actionBlock_container")
+    $("#actionBlock_settings_container")
       .find(".type_actionBlock_container")
       .show();
     settingsActionBlockContainer
       .find(".dropdown_select_action")
       .val(actionNameOfActionBlock);
-    // console.log('dropdown select action', settings_actionBlock_container.find('.dropdown_select_action').val());
+    // console.log('dropdown select action', actionBlock_settings_container.find('.dropdown_select_action').val());
     // DropDown to choose action of Action-Block hide.
 
     // Set value content.
@@ -269,10 +269,10 @@ class ActionBlockView {
   setEventListeners() {
     const that = this;
 
-    $("#settings_actionBlock_container")
+    $("#actionBlock_settings_container")
       .find(".input_field_title")
       .on("input", () => this.updatePreview());
-    $("#settings_actionBlock_container")
+    $("#actionBlock_settings_container")
       .find(".input_field_image_URL")
       .on("input", () => this.updatePreview());
 
@@ -281,7 +281,7 @@ class ActionBlockView {
     });
 
     // On change value of dropdown to choose action.
-    $("#settings_actionBlock_container").find(
+    $("#actionBlock_settings_container").find(
       ".dropdown_select_action"
     )[0].onchange = function () {
       that.#onDropdownActionValueChange();
@@ -297,7 +297,7 @@ class ActionBlockView {
   }
 
   bindClickBtnCancelSettings(handler) {
-    const btn_cancel_settings = $("#settings_actionBlock_container").find(
+    const btn_cancel_settings = $("#actionBlock_settings_container").find(
       "#btn_cancel"
     );
 
@@ -389,7 +389,7 @@ class ActionBlockView {
   bindClickBtnShowSettingsToCreateAdvancedActionBlock(handler) {
     $("#btn_settings_to_create_advanced_action-block").on("click", () => {
       // DropDown to choose action of Action-Block show.
-      $("#settings_actionBlock_container")
+      $("#actionBlock_settings_container")
         .find(".type_actionBlock_container")
         .show();
       $("#btn_create_default_actionBlocks").show();
@@ -398,7 +398,7 @@ class ActionBlockView {
   }
 
   hideSettingsContainer() {
-    $("#settings_actionBlock_container")
+    $("#actionBlock_settings_container")
       .find(".type_actionBlock_container")
       .hide();
   }
@@ -406,7 +406,7 @@ class ActionBlockView {
   bindClickBtnCreateActionBlock(handler) {
     $("#btn_create_actionBlock").on("click", () => {
       const settingsActionBlockContainer = $(
-        "#settings_actionBlock_container"
+        "#actionBlock_settings_container"
       );
 
       // Get title value.
@@ -451,7 +451,7 @@ class ActionBlockView {
       // .End tags.
 
       // Get action.
-      //let selected_action = settings_actionBlock_container.find('.dropdown_select_action').find(':selected')[0];
+      //let selected_action = actionBlock_settings_container.find('.dropdown_select_action').find(':selected')[0];
       //let action_user_choose = selected_action.value;
 
       // infoBlockModel.action_for_new_actionBlock = $('.dropdown_select_action').find(':selected')[0].value;
@@ -484,7 +484,7 @@ class ActionBlockView {
   bindClickBtnCreateActionBlockWithAutomation(handler) {
     $("#btn_create_actionBlock_with_automation").on("click", () => {
       const settingsActionBlockContainer = $(
-        "#settings_actionBlock_container"
+        "#actionBlock_settings_container"
       );
 
       // Get title value.
@@ -529,7 +529,7 @@ class ActionBlockView {
       // .End tags.
 
       // Get action.
-      //let selected_action = settings_actionBlock_container.find('.dropdown_select_action').find(':selected')[0];
+      //let selected_action = actionBlock_settings_container.find('.dropdown_select_action').find(':selected')[0];
       //let action_user_choose = selected_action.value;
 
       // infoBlockModel.action_for_new_actionBlock = $('.dropdown_select_action').find(':selected')[0].value;
@@ -565,7 +565,7 @@ class ActionBlockView {
 
   clearAllSettingsFields() {
     // Clear all fields.
-    $("#settings_actionBlock_container").find(".resize_field").val("");
+    $("#actionBlock_settings_container").find(".resize_field").val("");
   }
 
   bindClickBtnCreateDefaultActionBlocks(handler) {
@@ -578,7 +578,7 @@ class ActionBlockView {
   bindClickBtnSaveEditedActionBlock(handler) {
     $(".btn_update_actionBlock").on("click", () => {
       // Get new title value.
-      const input_field_title = $("#settings_actionBlock_container").find(
+      const input_field_title = $("#actionBlock_settings_container").find(
         ".input_field_title"
       );
       let title = input_field_title.val();
@@ -589,7 +589,7 @@ class ActionBlockView {
       }
 
       // Get tags values
-      const input_field_tags = $("#settings_actionBlock_container").find(
+      const input_field_tags = $("#actionBlock_settings_container").find(
         ".input_field_tags"
       )[0];
       const tags_from_input_field = input_field_tags.value;
@@ -619,7 +619,7 @@ class ActionBlockView {
 
       // Action.
       const dropdownSelectActionForUpdate = $(
-        "#settings_actionBlock_container"
+        "#actionBlock_settings_container"
       ).find(".dropdown_select_action");
       // Get selected action.
       const selectedAction =
@@ -634,7 +634,7 @@ class ActionBlockView {
 
       // Get content.
       const inputFieldInfoContainer = $(
-        "#settings_actionBlock_container"
+        "#actionBlock_settings_container"
       ).find(".input_field_content");
       const content = inputFieldInfoContainer.val();
 
@@ -645,7 +645,7 @@ class ActionBlockView {
 
       // Get image URL.
       const inputFieldImageUrlContainer = $(
-        "#settings_actionBlock_container"
+        "#actionBlock_settings_container"
       ).find(".input_field_image_URL");
       const imageUrl = inputFieldImageUrlContainer.val();
 
@@ -711,7 +711,7 @@ class ActionBlockView {
   }
 
   setDefaultValuesForSettingsElementsActionBlock() {
-    const settingsActionBlockContainer = $("#settings_actionBlock_container");
+    const settingsActionBlockContainer = $("#actionBlock_settings_container");
 
     // Get title value
     let inputFieldTitle =
@@ -847,7 +847,7 @@ class ActionBlockView {
   };
 
   #onDropdownActionValueChange() {
-    let dropdown = $("#settings_actionBlock_container").find(
+    let dropdown = $("#actionBlock_settings_container").find(
       ".dropdown_select_action"
     );
     const selectedAction = dropdown.find(":selected")[0];

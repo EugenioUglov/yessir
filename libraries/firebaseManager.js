@@ -1,8 +1,4 @@
 class FirebaseManager {
-    constructor() {
-
-    }
-
     bindChangeDatabaseValue(handler) {
         const dbRef = firebase.database().ref();
 

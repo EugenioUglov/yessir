@@ -99,101 +99,7 @@
 				<div class="title_actionBlock" style="font-size:30px; padding: 20px;"></div>
 			</div>
 
-			<div id="settings_actionBlock_container" class="elements_for_executed_actionBlock" style="display: none;" disabled>
-				<div style="outline: 1px solid gray; padding: 10px; border-radius: 10px;">
-					<div class="text_title_for_input_field" title="A uniq phrase in the title. In wirting command the same with this title, the information will be found directly">Title / Command</div> 
-					<div><textarea class="input_field_title interactive_field resize_field" placeholder="" rows="1" cols="50" max-width="20px" required></textarea> </div>
-					<div align="left" class="text_example">Example: Show my tasks</div>
-					<br>
-
-					<div class="type_actionBlock_container">
-						<div class="text_title_for_input_field" title="Action when a command is triggered">Action</div>
-						<select name="topic" class="dropdown_select_action interactive_field" style="cursor: pointer">
-						</select>
-						<br><br>
-					</div>
-					
-					<div class="action_description_container">
-						<div id="title_action_descritption" class="text_title_for_input_field">URL</div>
-						<textarea class="input_field_content interactive_field resize_field" rows=10 value=""></textarea>
-					</div>
-				</div>
-			
-			
-				<div class="optional_elements_for_action-block" style="outline: 1px solid gray; padding: 20px; margin-bottom: 10px; border-radius: 10px; margin-top: 20px;">	
-					<h2 style="color: #404040;">Optional</h2>
-					<br>
-					<div class="flex_container">
-						<img src="./icons/tag.png" class="image img_left_of_text" width="20px" height="18px" alt="tags icon">
-						<div class="text_title_for_input_field" title="Words to find an information from the search field.">Tags - words that you can use to find this information</div>
-					</div>
-					<!--<select name="topic" id="dropdown_select_language" style="width:227px">
-					</select>-->
-					<div><textarea class="input_field_tags interactive_field resize_field" placeholder="" rows="1" cols="50" max-width="20px"></textarea></div>
-					<div align="left" class="text_example">Example: targets, target, task, to do, plan</div>
-					<br>
-					
-					<div class="flex_container">
-						<img src="./icons/picture.png" class="image img_left_of_text" width="20px" height="18px">
-						<div class="text_title_for_input_field" title="Path to the image">Image URL</div> 
-					</div>
-					<div><textarea class="input_field_image_URL interactive_field resize_field" placeholder="" rows="1" cols="50" max-width="20px"></textarea></div>
-					<div align="left" class="text_example">Example: https://imageTitle.jpg</div>
-				</div>
-
-				<div class="action-block_preview_container" style="outline: 1px solid gray; padding: 20px; border-radius: 10px; margin-top: 20px">
-					<h2 style="color: #404040;">Preview</h2>
-					<div class="actionBlocks_container">
-						<div class="actionBlock_preview_container">
-							<div id="actionBlock-preview" class="actionBlock">
-								<div class="settings">
-									<div class="icon"></div>
-								</div>
-								<img class="img">
-								<div class="title"></div>
-							</div>
-						</div>
-					</div>
-				</div>
-				<p id="debugOutput"></p>
-				<div style="
-					height: 60px;
-					width: 110%;
-					background-color: #dfdfdf;
-					position: fixed;
-					bottom: 0px;
-					left: 0;
-				"></div>
-				<div class="bottom_buttons">
-					<button id="btn_create_actionBlock_with_automation" class="btn btn_save btn_right"  type="button">Save</button>
-				
-					<!-- <button id="btn_create_actionBlock_with_automation" class="btn btn_save btn_right" style="
-						position: fixed;
-						bottom: 0;
-						right: 100px;
-						margin-top: 10px;
-					" type="button">Magic Save</button> -->
-					<button id="" class="btn_update_actionBlock btn btn_save btn_right" type="button">Save</button>
-					<button id="btn_create_default_actionBlocks" class="btn btn_right" style="
-						margin-top: 10px; 
-						margin-left: 20px;
-					" type="button">Create default Action-Blocks</button>
-					<button id="btn_delete_actionBlock" class="btn btn_right" style="
-						position: fixed;
-						bottom: 0;
-						right: 85px;
-						margin-top: 10px;
-						margin-left: 20px;
-						border: 2px solid #ad4d4d;
-					" type="button">Delete</button>
-					<button id="btn_cancel" class="btn_back btn btn_right" style="
-						position: fixed;
-						bottom: 0;
-						right: 235px;
-						margin-top: 10px;
-					" type="button">Cancel</button></div>
-				</div>
-			</div>
+			<div id="actionBlockSettingsContainer"></div>
 
 			<div id="elements_for_data_storage" class="elements_for_executed_actionBlock" style="display: none;">
 				<div class="center">
@@ -335,7 +241,6 @@
 
 	<div id="loginModule"></div>
 	<div id="loginContainer"></div>
-	<div id="blackLoader"></div>
 
 	<div class="footer" style="margin-bottom:150px"></div>
 

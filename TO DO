@@ -37,8 +37,8 @@ else if (this.getNormalizedCurrentHash() === "#testfirebase") {
 
 // WRAPPER
 // class FixedSearchWrapper {
-//   async init({ projectAssetLoader, textManager, targetId, data }) {
-//     this.coreController = await new FixedSearchBootstrapper({ projectAssetLoader, textManager, targetId, data });
+//   async init() {
+//     this.coreController = await new FixedSearchBootstrapper();
 
 //     // Bringing back Proxy for automatic method delegation
 //     return new Proxy(this, {

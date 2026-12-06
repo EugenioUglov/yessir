@@ -4,8 +4,8 @@ class YesSir {
       console.time("Execution Time");
 
       
-       const { default: TagsNormalizer }  = await import(
-          "https://cdn.jsdelivr.net/npm/tags-normalizer@1.0.1/dist/tags-normalizer.mjs"
+      const { default: TagsNormalizer }  = await import(
+        "https://cdn.jsdelivr.net/npm/tags-normalizer@1.0.1/dist/tags-normalizer.mjs"
       );
           
       const tagsNormalizer = new TagsNormalizer();
@@ -23,19 +23,30 @@ class YesSir {
       this.centeredAlertController = await CenteredAlertBootstrapper.create({ projectAssetLoader, targetId: 'alertCenterContainer' });
       
       const { StringManipulator } = await import(
-          "https://cdn.jsdelivr.net/npm/@eugeniouglov/string-manipulator/+esm"
+        "https://cdn.jsdelivr.net/npm/@eugeniouglov/string-manipulator/+esm"
       );
+
+      const mapDataStructurModule = await import(
+        "https://cdn.jsdelivr.net/npm/map-data-structure@1.0.0/+esm"
+      );
+
+      
+      const UrlValidator  = await import(
+        "https://cdn.jsdelivr.net/npm/@eugeniouglov/url-validator/+esm"
+      );
+
+      const MapDataStructure = mapDataStructurModule.default;
+      this.mapDataStructure = new MapDataStructure();
 
 
       this.textManager = new StringManipulator();
 
       this.fileManager = new FileManager();
 
-      this.dateManager = new DateManager();
 
       this.speakerManager = new TextToSpeechSynthesizer();
       this.dropdownManager = new DropdownManager();
-      this.mapDataStructure = new MapDataStructure();
+      // this.mapDataStructure = new MapDataStructure();
       this.arrayManager = new ArrayManager();
       this.domElementsVisibility = new DomElementsVisibility();
 
@@ -49,13 +60,10 @@ class YesSir {
 
       this.modalBoxController = await ModalBoxBootstrapper.create({
         projectAssetLoader,
-        targetId: 'modalBoxContainer',
-        data: {}
+        targetId: 'modalBoxContainer'
       });
 
       this.modalLoadingController = new ModalLoadingController(this.modalBoxController);
-
-      this.noteSpeakerService = new NoteSpeakerService(this.speakerManager);
 
       this.dataStorageService = new DataStorageService(this.dialogWindow);
 
@@ -76,17 +84,17 @@ class YesSir {
 
       this.noteController = await NoteBootstrapper.create(
         {
-          projectAssetLoader,
-          noteSpeakerService: this.noteSpeakerService
+          projectAssetLoader
         }
       );
 
       this.bottomInfoPanel = await BottomInfoPanelBootstrapper.create(
         {
-          projectAssetLoader,
           targetId: 'bottomInfoPanelContainer'
         }
       );
+
+      await ActionBlockController.init({ settingsActionBlockTargetId: 'actionBlockSettingsContainer' });
 
       this.actionBlockController = new ActionBlockController(
         tagsNormalizer,
@@ -98,10 +106,8 @@ class YesSir {
         this.dataStorageService,
         this.mapDataStructure,
         this.scrollController,
-        this.modalLoadingController,
-        this.bottomInfoPanel,
-        this.loginPanelController,
-        this.modalBoxController
+        this.modalBoxController,
+        UrlValidator
       );
       
       this.actionBlockWrapper = new ActionBlockWrapper({ actionBlockController: this.actionBlockController, loginPanelController: this.loginPanelController, modalBoxController: this.modalBoxController, mapDataStructure: this.mapDataStructure, logsController: this.logsController, dialogWindow: this.dialogWindow, modalLoadingController: this.modalLoadingController });
@@ -156,7 +162,6 @@ let yesSir;
     // Initialize Libraries.
     const observable = yesSir.observable;
     dropdownManager = yesSir.dropdownManager;
-    mapDataStructure = yesSir.mapDataStructure;
     arrayManager = yesSir.arrayManager;
 
     // Initialize Services.
@@ -170,29 +175,7 @@ let yesSir;
     yesSir.noteController.actionBlockController = actionBlockController;
 
     yesSir.noteController.setCommandInputFieldWithCommandObjects();
-
-    yesSir.noteController.openNoteHandler = function () {
-      const btnSpeaker = yesSir.noteSpeakerService.showBtnSpeaker();
-
-      yesSir.domElementsVisibility.showElement(btnSpeaker);
-
-      if (window.location.hash.includes("&listen")) {
-        yesSir.noteSpeakerService.speak();
-      }
-    }
     
-    const noteSpeakerController = new NoteSpeakerController(
-      yesSir.noteSpeakerService,
-      yesSir.noteController
-    );
-
-
-    const voiceRecognitionController = new VoiceRecognitionController(
-      voiceRecognitionService,
-      observable,
-      hashObserver
-    );
-
 
     const dataStorageController = new DataStorageController(
       actionBlockController,
@@ -236,15 +219,6 @@ let yesSir;
 
     actionBlockController.bindClickBtnShowSettingsToCreateLink(() => { yesSir.hashHandlers.openPageSettingsToCreateLink(); });
 
-    actionBlockController.bindLoadingHandler(() => {
-      loaderController.startLoading();
-    });
-
-
-    actionBlockController.bindStopLoadingHandler(() => {
-      loaderController.stopLoading();
-    });
-
     yesSir.noteController.closeHandler = function () {
       $('.inputFieldWithSuggestions').hide();
 
@@ -260,8 +234,6 @@ let yesSir;
       yesSir.domElementsVisibility.hideElement("#elements_for_file_manager");
       yesSir.domElementsVisibility.showElement(".content");
       yesSir.domElementsVisibility.showElement(".fixed_elements");
-
-      if (yesSir.noteSpeakerService.isSpeaking) yesSir.noteSpeakerService.stopSpeak();
     };
   }
 
