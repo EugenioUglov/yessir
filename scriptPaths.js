@@ -11,8 +11,6 @@ export const scripts = [
     "./views/buttonActivityView.js",
     "./libraries/components/bottomInfoPanel/index.js",
 
-    
-    "./libraries/firebase/firebaseData.js",
 
     "./libraries/inputFieldWithSuggestions.js",
     // "./libraries/mapDataStructure.js",
@@ -51,7 +49,8 @@ export const scripts = [
     
 
     // Firebase
-    "./libraries/firebaseManager.js",
+    "./libraries/firebase/firebaseData.js",
+    "./libraries/firebase/firebaseManager.js",
     "https://www.gstatic.com/firebasejs/7.15.5/firebase-app.js",
     "https://www.gstatic.com/firebasejs/7.15.5/firebase-database.js",
     "./libraries/firebase/firebaseConfig.js",

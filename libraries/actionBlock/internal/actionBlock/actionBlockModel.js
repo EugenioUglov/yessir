@@ -568,11 +568,11 @@ class ActionBlockModel {
         }
     }
 
-    saveActionBlocksToDatabaseAsync({inputUsername, inputPassword, database, actionBlocksMapString, onSuccess, onError}) {
-        database.saveActionBlocksAsync({inputUsername: inputUsername, inputPassword: inputPassword, actionBlocksMapString: actionBlocksMapString, onSuccess: onSuccess, onError: onError});
+    saveActionBlocksToDatabaseAsync({ inputUsername, inputPassword, database, actionBlocksMapString, onSuccess, onError }) {
+        database.saveActionBlocksAsync({ inputUsername: inputUsername, inputPassword: inputPassword, actionBlocksMapString: actionBlocksMapString, onSuccess: onSuccess, onError: onError });
     }
 
-    getActionBlocksFromDatabaseAsync({inputUsername, inputPassword, database, onGetActionBlocks, onError}) {
+    getActionBlocksFromDatabaseAsync({ inputUsername, inputPassword, database, onGetActionBlocks, onError }) {
         database.getActionBlocksMapStringAsync({inputUsername: inputUsername, inputPassword: inputPassword, onGetActionBlocks: onGetActionBlocks, onError: onError});
     }
 
