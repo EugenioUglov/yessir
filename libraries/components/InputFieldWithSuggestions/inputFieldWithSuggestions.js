@@ -66,5 +66,3 @@ class InputFieldWithSuggestions {
         });
     }
 }
-
-// new InputFieldWithSuggestions();

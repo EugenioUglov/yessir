@@ -60,7 +60,7 @@ class DataStorageController {
 
         // On click btn authorization.
         $('#btn_authorization')[0].addEventListener('click', async function() {
-            const nickname = $('#input_field_nickname').val();
+            const nickname = $('#input_field_email').val();
             const password = $('#input_field_password').val();
 
             $('#autorization_log').text('');
@@ -70,7 +70,7 @@ class DataStorageController {
                 // Здесь вызов FirebaseAuth signIn (см. ниже пример интеграции)
                 // ...
                 const user = await firebaseData.signIn({
-                    email: $('#input_field_nickname').val(), // или отдельное поле email
+                    email: $('#input_field_email').val(), // или отдельное поле email
                     password: $('#input_field_password').val()
                 });
                 that.setUserStorage(that.getStorageNameEnum().database);
