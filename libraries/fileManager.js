@@ -14,7 +14,7 @@ class FileManager {
         document.body.removeChild(element);
     }
 
-    async uploadFile(onFileLoadedCallback) {
+    async uploadFile(event, onFileLoadedCallback) {
         const { StringManipulator } = await import(
             "https://cdn.jsdelivr.net/npm/@eugeniouglov/string-manipulator/+esm"
         );

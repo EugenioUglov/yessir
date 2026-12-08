@@ -1,125 +1,83 @@
 class FirebaseData {
-    getActionBlocksMapStringAsync({inputUsername, inputPassword, onGetActionBlocks, onError}) {
-        const that = this;
-        const dbRef = firebase.database().ref();
-    
-        this.#isCorrectPasswordAsync({
-            username: inputUsername,
-            password: inputPassword, 
-            onResult: isCorrect => {
-                if (isCorrect) {
-                    getActionBlocksByUsernameAsync({
-                        username: inputUsername, 
-                        onGetActionBlocks: result => onGetActionBlocks(result)
-                    });
-                }
-                else {
-                    onError('Invalid username or password');
-                }
-            },
-            onError: error => { onError(error); }
-        });
-
-        function getActionBlocksByUsernameAsync({username, onGetActionBlocks}) {
-            that.#getKeyActionBlocksOfUserAsync({
-                username: username,
-                onGet: actionBlocksKey => {
-                    const actionBlocksRef = dbRef.child('actionBlocks').child(actionBlocksKey);
-
-                    actionBlocksRef.on('value', (snapshot) => {
-                        const actionBlocksMapString = snapshot.val();
-
-                        onGetActionBlocks(actionBlocksMapString);
-                    });
-                }
-            });
+    async signIn({email, password}) {
+        try {
+            const userCredential = await firebase.auth().signInWithEmailAndPassword(email, password);
+            return userCredential.user;
+        } catch (error) {
+            throw new Error(error.message);
         }
     }
 
-    saveActionBlocksAsync({inputUsername, inputPassword, actionBlocksMapString, onSuccess, onError}) {
-        const that = this;
-        const dbRef = firebase.database().ref();
+    async signOut() {
+        await firebase.auth().signOut();
+    }
 
-        this.#isCorrectPasswordAsync({
-            username: inputUsername,
-            password: inputPassword, 
-            onResult: isCorrect => {
-                if (isCorrect) {
-                    saveActonBlocks();
-                }
-                else {
-                    onError('Invalid username or password');
-                }
-            },
-            onError: error => { onError(error); }
-        });
+    getCurrentUser() {
+        return firebase.auth().currentUser;
+    }
 
-        function saveActonBlocks() {
-            that.#getKeyActionBlocksOfUserAsync({
-                username: inputUsername,
-                onGet: actionBlocksKey => {
-                    const newdata = {};
-            
-                    newdata[actionBlocksKey] = actionBlocksMapString;
-                    
-                    const actionBlocksRef = dbRef.child('actionBlocks');
-    
-                    actionBlocksRef.update(newdata).then(() => {
-                        onSuccess();
-                    }).catch(function(error) {
-                        onError(error);
-                    });
-                }
-            });
+    onAuthStateChanged(callback) {
+        return firebase.auth().onAuthStateChanged(callback);
+    }
+
+    async getActionBlocksMapStringAsync({onGetActionBlocks, onError}) {
+        const user = firebase.auth().currentUser;
+        if (!user) {
+            onError('Не авторизован');
+            return;
         }
-    }
 
-
-    #getKeyActionBlocksOfUserAsync({username, onGet}) {
         const dbRef = firebase.database().ref();
+        const userRef = dbRef.child('users').child(user.uid);
 
-        const userActionBlocksRelationRef = dbRef.child('userActionBlocksRelation').child(username);
-        
-        userActionBlocksRelationRef.once("value").then(function(snapshot) {
-            const intendedValue = snapshot.val();
-            onGet(intendedValue.actionBlocksKey);
-        });
-    }
+        try {
+            const snapshot = await userRef.once('value');
+            const userData = snapshot.val();
 
-    #isCorrectPasswordAsync({username, password, onResult, onError}) {
-        const dbRef = firebase.database().ref();
-        const hashPassword = new HashPassword();
-
-        getUserData({
-            username: username, 
-            onGet: userData => {
-                if (userData === null) {
-                    onError('Invalid username');
-                    return false;
-                }
-    
-                if (hashPassword.getHashedPassword(password) === userData.password) {
-                    onResult(true);
-                }
-                else {
-                    onResult(false);
-                }
-            },
-            onError: onError
-        });
-
-        function getUserData({username, onGet, onError}) {
-            if ( ! username) {
-                onError('Invalid username');
-                return false;
+            if (!userData || !userData.actionBlocksKey) {
+                onError('Данные пользователя не найдены');
+                return;
             }
 
-            const userRef = dbRef.child('user').child(username);
-            
-            userRef.once("value").then(function(snapshot) {
-                const intendedValue = snapshot.val();
-                onGet(intendedValue);
+            const actionBlocksRef = dbRef.child('actionBlocks').child(userData.actionBlocksKey);
+
+            actionBlocksRef.on('value', (snapshot) => {
+                const actionBlocksMapString = snapshot.val();
+                onGetActionBlocks(actionBlocksMapString);
             });
+        } catch (error) {
+            onError(error.message);
+        }
+    }
+
+    async saveActionBlocksAsync({ actionBlocksMapString, onSuccess, onError }) {
+        const user = firebase.auth().currentUser;
+        if (!user) {
+            onError('Не авторизован');
+            return;
+        }
+
+        const dbRef = firebase.database().ref();
+        const userRef = dbRef.child('users').child(user.uid);
+
+        try {
+            const snapshot = await userRef.once('value');
+            const userData = snapshot.val();
+
+            if (!userData || !userData.actionBlocksKey) {
+                onError('Ключ Action-Blocks не найден');
+                return;
+            }
+
+            const newdata = {};
+            newdata[userData.actionBlocksKey] = actionBlocksMapString;
+
+            const actionBlocksRef = dbRef.child('actionBlocks');
+            await actionBlocksRef.update(newdata);
+
+            onSuccess();
+        } catch (error) {
+            onError(error.message);
         }
     }
 }

@@ -63,7 +63,7 @@ class HashHandlers {
     openMain = (queryParams) => {
         if (queryParams && 'filemanager' in queryParams) {
             $(".btn_upload_actionBlocks").on("change", (event) => {
-                yesSir.fileManager.uploadFile(onFileLoaded);
+                yesSir.fileManager.uploadFile(event, onFileLoaded);
 
                 function onFileLoaded(content_of_file) {
                     yesSir.actionBlockWrapper.saveActionBlocksFromFile(content_of_file);

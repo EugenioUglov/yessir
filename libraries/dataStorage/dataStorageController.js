@@ -59,21 +59,27 @@ class DataStorageController {
         const that = this;
 
         // On click btn authorization.
-        $('#btn_authorization')[0].addEventListener('click', function() {
-            // console.log('btn_authorization click');
-            const authorizationData = {
-                nickname: $('#input_field_nickname').val(),
-                password: $('#input_field_password').val()
-            };
-
-            localStorage['authorization'] = JSON.stringify(authorizationData);
+        $('#btn_authorization')[0].addEventListener('click', async function() {
+            const nickname = $('#input_field_nickname').val();
+            const password = $('#input_field_password').val();
 
             $('#autorization_log').text('');
-            // $('#btn_authorization')[0].disabled = true;
             $('#authorization_form').hide();
-            that.setUserStorage(that.getStorageNameEnum().database);
-            window.scrollTo(0, 0);
-            that.actionBlockController.showActionBlocksFromStorage();
+
+            try {
+                // Здесь вызов FirebaseAuth signIn (см. ниже пример интеграции)
+                // ...
+                const user = await firebaseData.signIn({
+                    email: $('#input_field_nickname').val(), // или отдельное поле email
+                    password: $('#input_field_password').val()
+                });
+                that.setUserStorage(that.getStorageNameEnum().database);
+                window.scrollTo(0, 0);
+                that.actionBlockController.showActionBlocksFromStorage();
+            } catch (error) {
+                $('#autorization_log').text('Ошибка входа: ' + error.message);
+                $('#authorization_form').show();
+            }
         });
 
         // Selected radiobutton LocalStorage.

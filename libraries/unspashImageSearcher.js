@@ -1,15 +1,3 @@
-/*
-    Unsplash API.
-    Application ID
-    552353
-
-    Access Key
-    maGp0hm4AbnLkzSEqQgBVleTNduYW5QDDYZBD4nH9bw
-
-    Secret key
-    vCvZsmfavcbap2BqIYCsTfacnKEPrFEZVweVuwtScsQ
-*/
-
 class UnsplashImageSearcher {
   #ACCESS_KEY = "maGp0hm4AbnLkzSEqQgBVleTNduYW5QDDYZBD4nH9bw";
 
