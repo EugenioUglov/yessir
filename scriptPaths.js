@@ -6,7 +6,6 @@ export const scripts = [
     "https://code.jquery.com/jquery-3.6.0.js",
     "https://code.jquery.com/ui/1.13.0/jquery-ui.js",
     "./libraries/opensource/observable.js",
-    // "./libraries/opensource/md5.min.js",
 
     "./views/buttonActivityView.js",
     "./libraries/components/bottomInfoPanel/index.js",
@@ -21,7 +20,6 @@ export const scripts = [
     "./libraries/inputDeviceManger.js",
    
     "./libraries/nounNumber.js",
-    // "./libraries/hashPassword.js",
     "./libraries/idGenerator.js",
 
     "./libraries/hashObserver.js",
