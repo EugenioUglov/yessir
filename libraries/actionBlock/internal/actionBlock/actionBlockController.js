@@ -1265,13 +1265,10 @@
       const actionBlocksToCreate = this.model.getDefaultActionBlocks();
 
       // Delete previous default Action-Blocks so they can be overwritten.
-      // Prefer stable id; fall back to title for older blocks without id.
+      // Use title because existing blocks in storage may have random UUIDs,
+      // not the stable default-* id. Title is the unique key that blocks re-creation.
       for (const actionBlockToDelete of actionBlocksToCreate) {
-        if (actionBlockToDelete.id) {
-          this.model.deleteActionBlockById(actionBlockToDelete.id);
-        } else {
-          this.model.deleteActionBlockByTitle(actionBlockToDelete.title);
-        }
+        this.model.deleteActionBlockByTitle(actionBlockToDelete.title);
       }
 
       // Create default Action-Blocks.
