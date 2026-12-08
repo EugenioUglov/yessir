@@ -1,13 +1,18 @@
-class DataStorageController {
+﻿class DataStorageController {
     constructor(actionBlockController, hashObserver, dialogWindow) {
         this.actionBlockController = actionBlockController;
         this.hashObserver = hashObserver;
         this.view = new DataStorageView(dialogWindow);
 
+        this.#authController = null;
+        this.#authBootstrapper = null;
+
         this.#setListeners();
     }
 
     #userStorage = localStorage['storage'];
+    #authController;
+    #authBootstrapper;
 
     showDataStorageSettings() {
         this.view.showDataStorageSettings();
@@ -16,7 +21,7 @@ class DataStorageController {
     hideDatabaseDialog() {
         this.view.hideDatabaseDialog();
     }
-    
+
     getStorageNameEnum() {
         const STORAGE_NAME_ENUM = {
             localStorage : 'localStorage',
@@ -30,7 +35,7 @@ class DataStorageController {
         if (this.#userStorage === undefined) {
             this.#userStorage = this.getStorageNameEnum().localStorage;
         }
-        
+
         return this.#userStorage;
     }
 
@@ -40,69 +45,87 @@ class DataStorageController {
 
         if (storage === this.getStorageNameEnum().database) {
             $('#rb_storage_database')[0].checked = true;
-            $('#authorization_form').show();
         }
     }
 
     #onRbStorageDatabaseChecked() {
         this.setUserStorage(this.getStorageNameEnum().database);
+        this.#showAuthPanel();
     }
 
     #onRbLocalStorageChoosed() {
-        $('#autorization_log').text('');
         this.setUserStorage(this.getStorageNameEnum().localStorage);
-        $('#authorization_form').hide();
+        this.#hideAuthPanel();
     }
 
+    async #showAuthPanel() {
+        const container = document.getElementById('auth-panel-container');
+        if (!container) return;
+
+        container.style.display = 'block';
+
+        if (!this.#authBootstrapper) {
+            try {
+                this.#authBootstrapper = await AuthBootstrapper.create({
+                    targetId: 'auth-panel-container',
+                    projectAssetLoader: window.projectAssetLoader
+                });
+
+                this.#authBootstrapper.setOnPanelClose(() => {
+                    this.#hideAuthPanel();
+                });
+
+                this.#authBootstrapper.setOnAuthSuccess((user) => {
+                    this.#onAuthSuccess(user);
+                });
+            } catch (error) {
+                console.error('Auth panel load error:', error);
+                container.innerHTML = '<div style="color:#ff6b6b;padding:20px;text-align:center;">РћС€РёР±РєР° Р·Р°РіСЂСѓР·РєРё РїР°РЅРµР»Рё Р°РІС‚РѕСЂРёР·Р°С†РёРё</div>';
+                return;
+            }
+        }
+
+        this.#authBootstrapper.showLogin();
+    }
+
+    #hideAuthPanel() {
+        const container = document.getElementById('auth-panel-container');
+        if (container) {
+            container.style.display = 'none';
+            container.innerHTML = '';
+            this.#authBootstrapper = null;
+            this.#authController = null;
+        }
+    }
+
+    #onAuthSuccess(user) {
+        this.setUserStorage(this.getStorageNameEnum().database);
+        this.#hideAuthPanel();
+        window.scrollTo(0, 0);
+        this.actionBlockController.showActionBlocksFromStorage();
+    }
 
     #setListeners() {
         const that = this;
 
-        // On click btn authorization.
-        $('#btn_authorization')[0].addEventListener('click', async function() {
-            const nickname = $('#input_field_email').val();
-            const password = $('#input_field_password').val();
-
-            $('#autorization_log').text('');
-            $('#authorization_form').hide();
-
-            try {
-                // Здесь вызов FirebaseAuth signIn (см. ниже пример интеграции)
-                // ...
-                const user = await firebaseData.signIn({
-                    email: $('#input_field_email').val(), // или отдельное поле email
-                    password: $('#input_field_password').val()
-                });
-                that.setUserStorage(that.getStorageNameEnum().database);
-                window.scrollTo(0, 0);
-                that.actionBlockController.showActionBlocksFromStorage();
-            } catch (error) {
-                $('#autorization_log').text('Ошибка входа: ' + error.message);
-                $('#authorization_form').show();
-            }
-        });
-
-        // Selected radiobutton LocalStorage.
         $('#rb_storage_localStorage')[0].addEventListener('change', () => {
             that.#onRbLocalStorageChoosed();
         });
-        
-        // Selected radiobutton DB.
+
         $('#rb_storage_database_conainer')[0].addEventListener('change', function() {
-            $('#authorization_form').show();
-            //that.#onRbStorageDatabaseChecked();
+            that.#onRbStorageDatabaseChecked();
         });
 
         this.view.bindClickBtnGetActionBlocksFromDatabase(onClickBtnRewriteOnDialogDatabaseManger);
 
         function onClickBtnRewriteOnDialogDatabaseManger() {
-            $(".black_background").hide();
+            $('#black_background').hide();
             that.actionBlockController.rewriteActionBlocks();
             yesSir.hashHandlers.openMain();
         }
 
         this.view.bindClickBtnUploadActionBlocksToDatabase(onClickBtnUploadActionBlocksToDatabase);
-        
+
         function onClickBtnUploadActionBlocksToDatabase() {
             that.actionBlockController.save();
             yesSir.hashHandlers.openMain();

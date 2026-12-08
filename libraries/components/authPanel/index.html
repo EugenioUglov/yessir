@@ -1,0 +1,50 @@
+<div id="auth-panel" class="auth-panel" style="display: none;">
+    <span class="auth-close-icon">&times;</span>
+    <div class="auth-header">
+        <h2>Вход в аккаунт</h2>
+        <p class="auth-subtitle">Введите данные вашего email-аккаунта</p>
+    </div>
+    <form id="auth-form" class="auth-form">
+        <div class="auth-input-box">
+            <input type="email" id="auth-email" class="auth-input-email" placeholder="Email" required autocomplete="email">
+            <label for="auth-email">Email</label>
+        </div>
+        <div class="auth-input-box">
+            <input type="password" id="auth-password" class="auth-input-password" placeholder="Пароль" required autocomplete="current-password">
+            <label for="auth-password">Пароль</label>
+        </div>
+        <div id="auth-error" class="auth-error" style="display: none; color: #ff6b6b; margin-bottom: 15px; font-size: 14px;"></div>
+        <button type="submit" id="auth-btn-submit" class="auth-btn-submit">Войти</button>
+        <div class="auth-footer">
+            <span class="auth-switch-text">Нет аккаунта?</span>
+            <button type="button" id="auth-btn-register" class="auth-btn-register">Зарегистрироваться</button>
+        </div>
+    </form>
+    <div id="auth-register-panel" class="auth-panel register-mode" style="display: none;">
+        <span class="auth-close-icon">&times;</span>
+        <div class="auth-header">
+            <h2>Регистрация</h2>
+            <p class="auth-subtitle">Создайте новый email-аккаунт</p>
+        </div>
+        <form id="auth-register-form" class="auth-form">
+            <div class="auth-input-box">
+                <input type="email" id="auth-reg-email" class="auth-input-email" placeholder="Email" required autocomplete="email">
+                <label for="auth-reg-email">Email</label>
+            </div>
+            <div class="auth-input-box">
+                <input type="password" id="auth-reg-password" class="auth-input-password" placeholder="Пароль" required autocomplete="new-password">
+                <label for="auth-reg-password">Пароль</label>
+            </div>
+            <div class="auth-input-box">
+                <input type="password" id="auth-reg-password-confirm" class="auth-input-password" placeholder="Подтвердите пароль" required autocomplete="new-password">
+                <label for="auth-reg-password-confirm">Подтверждение пароля</label>
+            </div>
+            <div id="auth-register-error" class="auth-error" style="display: none; color: #ff6b6b; margin-bottom: 15px; font-size: 14px;"></div>
+            <button type="submit" id="auth-btn-register-submit" class="auth-btn-submit">Создать аккаунт</button>
+            <div class="auth-footer">
+                <span class="auth-switch-text">Уже есть аккаунт?</span>
+                <button type="button" id="auth-btn-back-to-login" class="auth-btn-register">Войти</button>
+            </div>
+        </form>
+    </div>
+</div>

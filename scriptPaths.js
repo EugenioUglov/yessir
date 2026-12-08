@@ -1,4 +1,4 @@
-export const scripts = [
+﻿export const scripts = [
     // Внешние библиотеки (CDN)
     "https://cdn.jsdelivr.net/npm/project-asset-loader/dist/project-asset-loader.umd.js",
     // "https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js",
@@ -56,6 +56,7 @@ export const scripts = [
     "https://www.gstatic.com/firebasejs/7.15.5/firebase-app.js",
     "https://www.gstatic.com/firebasejs/7.15.5/firebase-database.js",
     "./libraries/firebase/firebaseConfig.js",
+    "./libraries/components/authPanel/index.js",
 
     "./libraries/unspashImageSearcher.js",
 
