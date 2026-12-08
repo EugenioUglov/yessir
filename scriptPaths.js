@@ -39,6 +39,10 @@ export const scripts = [
     "./libraries/dataStorage/dataStorageController.js",
 
     "./libraries/actionBlock/internal/actionBlock/actionBlockNoteCommands.js",
+    "./libraries/actionBlock/defaultActionBlockScripts/defaultActionBlockOpenFileManager.js",
+    "./libraries/actionBlock/defaultActionBlockScripts/defaultActionBlockSetSynonymTags.js",
+    "./libraries/actionBlock/defaultActionBlockScripts/defaultActionBlockSetChildrenTags.js",
+    "./libraries/actionBlock/defaultActionBlockScripts/defaultActionBlockCreateNote.js",
     "./libraries/actionBlock/defaultActionBlocks.js",
     "./libraries/actionBlock/internal/actionBlock/actionBlockController.js",
     "./libraries/actionBlock/internal/actionBlock/editActionBlockDataHolder.js",
