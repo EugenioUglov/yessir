@@ -11,7 +11,7 @@ export const scripts = [
     "./libraries/components/bottomInfoPanel/index.js",
 
 
-    "./libraries/inputFieldWithSuggestions.js",
+    // "./libraries/inputFieldWithSuggestions.js",
     // "./libraries/mapDataStructure.js",
     "./libraries/fileManager.js",
     "./libraries/dialogWindow.js",
@@ -25,7 +25,7 @@ export const scripts = [
     "./libraries/hashObserver.js",
     "./libraries/dataStorage/dataStorageService.js",
     "./features/loader/modalLoadingController.js",
-    "./libraries/domElementsVisibility.js",
+    "./libraries/views/domElementsVisibility.js",
     
     "./libraries/textToSpeechSynthesizer.js",
 
