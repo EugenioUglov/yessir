@@ -1,6 +1,7 @@
 class DefaultActionBlocks {
     getDefaultActionBlocks() {
         const actionBlock_set_synonym_tags  = {
+            id: 'default-set-synonym-tags',
             title: 'Set synonym tags',
             tags: 'Set synonym tags, default',
             action: 'showHTML',
@@ -9,6 +10,7 @@ class DefaultActionBlocks {
         };
         
         const actionBlock_set_children_tags  = {
+            id: 'default-set-children-tags',
             title: 'Set children tags',
             tags: 'Set children tags, default',
             action: 'showHTML',
@@ -17,6 +19,7 @@ class DefaultActionBlocks {
         };
 
         const actionBlock_create = {
+            id: 'default-create-action-block',
             title: 'Create Action-Block',
             tags: 'Create Action-Block, default',
             action: 'showHTML',
@@ -25,6 +28,7 @@ class DefaultActionBlocks {
         };
 
         const actionBlock_create_note = {
+          id: 'default-create-note-by-voice',
           title: "Create a note by voice",
           tags: "Create a note by voice, create note, voice recognition, default",
           action: "showHTML",
@@ -33,6 +37,7 @@ class DefaultActionBlocks {
         };
         
         const actionBlock_open_file_manager = {
+            id: 'default-open-file-manager',
             title: 'Open File Manager',
             tags: 'Open File manager, save, upload, download, file, default',
             action: 'showHTML',
@@ -41,6 +46,7 @@ class DefaultActionBlocks {
         };
 
         const actionBlock_save_to_file = {
+            id: 'default-save-action-blocks-to-file',
             title: 'Save Action-Blocks to file',
             tags: 'Save Action-Blocks to file, download',
             action: 'showHTML',
@@ -49,6 +55,7 @@ class DefaultActionBlocks {
         };
     
         const actionBlock_delete_all_actionBlocks = {
+          id: 'default-delete-all-action-blocks',
           title: "Delete all Action-Blocks",
           tags: "Delete all Action-Blocks, Remove, clear",
           action: "showHTML",
@@ -58,6 +65,7 @@ class DefaultActionBlocks {
         };
     
         const actionBlock_open_data_storage_manager = {
+          id: 'default-open-data-storage-manager',
           title: "Open Data Storage Manager",
           tags: "Open Data Storage Manager, localstorage, database, default",
           action: "showHTML",
@@ -68,6 +76,7 @@ class DefaultActionBlocks {
         };
     
         const actionBlock_email_of_developer = {
+          id: 'default-email-of-developer',
           title: "Write email to developer - eugeniouglovsupport@gmail.com",
           tags: "Write email to developer, contact, message, gmail, mail, default",
           action: "openURL",
@@ -76,6 +85,7 @@ class DefaultActionBlocks {
         };
     
         const actionBlock_logs = {
+          id: 'default-show-logs',
           title: "Show logs",
           tags: "Show logs, default",
           action: "showHTML",
@@ -86,6 +96,7 @@ class DefaultActionBlocks {
         };
 
         const actionBlock_login = {
+            id: 'default-login',
             title: 'Login',
             tags: 'login, register, database, default',
             action: 'showHTML',
@@ -94,6 +105,7 @@ class DefaultActionBlocks {
         };
 
         const actionBlock_get_from_database = {
+            id: 'default-get-from-database',
             title: 'Get from database in Live',
             tags: 'get from database in Live, default',
             action: 'showHTML',
@@ -102,6 +114,7 @@ class DefaultActionBlocks {
         };
 
         const actionBlock_save_to_database = {
+            id: 'default-save-action-blocks-to-database',
             title: 'Save Action-Blocks to database',
             tags: 'Save Action-Blocks to database, default',
             action: 'showHTML',

@@ -1264,10 +1264,14 @@
 
       const actionBlocksToCreate = this.model.getDefaultActionBlocks();
 
-      // Delete previous default Action-Blocks.
+      // Delete previous default Action-Blocks so they can be overwritten.
+      // Prefer stable id; fall back to title for older blocks without id.
       for (const actionBlockToDelete of actionBlocksToCreate) {
-        // Update site.
-        this.model.deleteActionBlockById(actionBlockToDelete.id);
+        if (actionBlockToDelete.id) {
+          this.model.deleteActionBlockById(actionBlockToDelete.id);
+        } else {
+          this.model.deleteActionBlockByTitle(actionBlockToDelete.title);
+        }
       }
 
       // Create default Action-Blocks.
