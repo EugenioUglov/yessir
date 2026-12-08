@@ -1,9 +1,9 @@
 class AutocompleteModel {
-    constructor(textManager) {
+    constructor({ textManager }) {
         this.textManager = textManager;
     }
 
-    applyAutocompleteItems(inputField, items, callbackSelect) {
+    applyAutocompleteItems({ inputField, items, callbackSelect }) {
         const that = this;
         
         function split(val) {

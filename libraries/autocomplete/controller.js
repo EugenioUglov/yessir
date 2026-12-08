@@ -10,22 +10,20 @@ class AutocompleteController {
   bindApplyTags({ inputFieldsForAutocomplete, items}) {
     const that = this;
 
-    applyTagsAutocompleteForInputFields(inputFieldsForAutocomplete);
+    applyTagsAutocompleteForInputFields({ inputFieldsForAutocomplete });
 
     function applyTagsAutocompleteForInputFields(
-      inputFieldsForAutocomplete
+      { inputFieldsForAutocomplete }
     ) {
       for (const inputField of inputFieldsForAutocomplete) {
-        that.applyAutocompleteItems(inputField, items, this.#onSelect);
+        that.applyAutocompleteItems({ inputField, items, callbackSelect: this.#onSelect });
       }
     }
   }
 
-  applyAutocompleteItems(inputField, items, callbackSelect) {
+  applyAutocompleteItems({ inputField, items, callbackSelect }) {
     this.#model.applyAutocompleteItems(
-      inputField,
-      items,
-      callbackSelect
+      { inputField, items, callbackSelect }
     );
   }
 }
