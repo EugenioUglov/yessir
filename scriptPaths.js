@@ -25,7 +25,7 @@
     "./libraries/hashObserver.js",
     "./libraries/dataStorage/dataStorageService.js",
     "./features/loader/modalLoadingController.js",
-    "./libraries/views/domElementsVisibility.js",
+    "./views/domElementsVisibility.js",
     
     "./libraries/textToSpeechSynthesizer.js",
 
