@@ -1,4 +1,4 @@
-export const scripts = [
+﻿export const scripts = [
     // Внешние библиотеки (CDN)
     "https://cdn.jsdelivr.net/npm/project-asset-loader/dist/project-asset-loader.umd.js",
     // "https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js",
@@ -25,7 +25,7 @@ export const scripts = [
     "./libraries/hashObserver.js",
     "./libraries/dataStorage/dataStorageService.js",
     "./features/loader/modalLoadingController.js",
-    "./libraries/views/domElementsVisibility.js",
+    "./views/domElementsVisibility.js",
     
     "./libraries/textToSpeechSynthesizer.js",
 
