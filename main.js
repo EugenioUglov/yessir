@@ -14,8 +14,6 @@ class YesSir {
       
       const projectAssetLoaderFromMain = new ProjectAssetLoader();
 
-      const inputDeviceManager = new InputDeviceManager();
-
       this.commandInputField = new CommandInputField();
 
       this.loginPanelController = await LoginBootstrapper.create({ projectAssetLoader, targetId: 'loginContainer' });
@@ -50,7 +48,6 @@ class YesSir {
       this.arrayManager = new ArrayManager();
       this.domElementsVisibility = new DomElementsVisibility();
 
-      this.keyCodeByKeyName = inputDeviceManager.getKeyCodeByKeyName();
       this.dialogWindow = new DialogWindow();
       this.observable = new Observable();      
 
