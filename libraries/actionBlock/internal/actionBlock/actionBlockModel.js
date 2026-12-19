@@ -376,7 +376,7 @@ class ActionBlockModel {
             });
         }
 
-        this.#onUpdateVarialbeWithActionBlocks();
+        this.#onUpdateVariableWithActionBlocks();
 
         return this.#actionBlockById;
     }
@@ -410,19 +410,43 @@ class ActionBlockModel {
         return this.#actionBlockById;
     }
 
-
-    add(actionBlockToAdd, isShowAlertOnError = true) {
+    /**
+     * Add new Action-Block to storage.
+     * @param {Object} actionBlockToAdd - The action block object to add.
+     * return added ActionBlock object or false if title is not valid or already exists.
+    */
+    add({ actionBlockToAdd : {
+            title,
+            tags,
+            action,
+            content,
+            imageURL
+        }
+      }) {
         const that = this;
+
+        const actionBlockToAdd = {};
         
         const synonymGroups = JSON.parse(localStorage.getItem('synonymTags')) || []; // [[s1, s2], [s3, s4]]
         const childrenGroups = JSON.parse(localStorage.getItem('childrenTags')) || []; // [{parent, children: []}]  
         
         actionBlockToAdd.id = IdGenerator.getCryptoUniqueIdForMap(this.#actionBlockById);
-        actionBlockToAdd.title = getNormalizedTitle(actionBlockToAdd.title);
+        actionBlockToAdd.title = getNormalizedTitle(title);
 
-        if (isTitleValid(actionBlockToAdd.title) === false) return false;
+        const titleValidationInfo = getTitleValidationInfo(actionBlockToAdd.title); 
+        if (titleValidationInfo.isValid === false) {
+                return {
+                    actionBlock: actionBlockToAdd, 
+                    message: titleValidationInfo.message, 
+                    isSuccess: false
+            };
+        }
 
-        actionBlockToAdd.tags = this.#tagsNormalizer.getHandledTags(actionBlockToAdd.tags);
+        actionBlockToAdd.action = action;
+        actionBlockToAdd.content = content;
+        actionBlockToAdd.imageURL = imageURL;
+
+        actionBlockToAdd.tags = this.#tagsNormalizer.getHandledTags(tags);
 
         actionBlockToAdd.tags = getTagsWithSynonymsAndChildrens({ tags: actionBlockToAdd.tags, synonymGroups, childrenGroups });
 
@@ -430,7 +454,7 @@ class ActionBlockModel {
         this.#actionBlockById.set(actionBlockToAdd.id, actionBlockToAdd);
 
         
-        this.#onUpdateVarialbeWithActionBlocks();
+        this.#onUpdateVariableWithActionBlocks();
 
         
         function getNormalizedTitle(initialTitle) {
@@ -445,24 +469,36 @@ class ActionBlockModel {
             return normalizedTitle;
         }
 
-        function isTitleValid(title) {
-            if ( ! title) {
-                alert('Error! Not valid title');
-    
-                return false;
+        /**
+         * Validates whether an action-block title is non-empty and unique (case-insensitive).
+         *
+         * @param {string} title - Candidate title for the action block.
+         * @returns {{ isValid: boolean, message: string }} Validation result object;
+         *   `message` is empty when `isValid` is `true`, otherwise describes the failure.
+         */
+        function getTitleValidationInfo(title) {
+            // Check for empty or non-string title first to avoid calling toUpperCase() on invalid values.
+            if (typeof title !== 'string' || title.trim() === '') {
+                return {
+                    isValid: false,
+                    message: 'Error! Not valid title'
+                };
             }
-    
+
+            // Check case-insensitive uniqueness in the action block map.
             if (that.#actionBlockIdByTitle.has(title.toUpperCase())) {
-                if (isShowAlertOnError) alert('Action-Block with current title already exists. Title: ' + title);
-                else {
-                    // console.log('Action-Block with current title already exists. Title: ' + title);
-                }
-    
-                return false;
+                return {
+                    isValid: false,
+                    message: `Action-Block with current title already exists. Title: ${title}`
+                };
             }
+
+            return {
+                isValid: true,
+                message: ''
+            };
         }
 
-        
         function getTagsWithSynonymsAndChildrens({ tags, synonymGroups, childrenGroups }) {
             // Helper function for normalizing and splitting a string by commas and spaces
             function parseTagString(str) {
@@ -534,7 +570,11 @@ class ActionBlockModel {
             return tags;
         }
     
-        return true;
+        return { 
+            actionBlock: actionBlockToAdd, 
+            message: 'Action-Block added successfully', 
+            isSuccess: true 
+        };
     }
 
     isActionBlockExist(title) {
@@ -664,7 +704,7 @@ class ActionBlockModel {
             imageURL: image_URL
         };
 
-        const isCreated = this.add(action_block);
+        const isCreated = this.add({ actionBlockToAdd: action_block });
     
         if ( ! isCreated) {
             alert('ERROR! Action-Bclok hasn\'t been created.');
@@ -718,7 +758,7 @@ class ActionBlockModel {
             imageURL: image_URL
         };
 
-        const isCreated = this.add(actionBlock);
+        const isCreated = this.add({ actionBlockToAdd: actionBlock });
     
         if ( ! isCreated) {
             alert('ERROR! Action-Bclok hasn\'t been created.');
@@ -754,7 +794,7 @@ class ActionBlockModel {
 
         const isDeleted = this.#actionBlockById.delete(actionBlockId);
 
-        this.#onUpdateVarialbeWithActionBlocks();
+        this.#onUpdateVariableWithActionBlocks();
     
         return isDeleted;
     }
@@ -781,7 +821,7 @@ class ActionBlockModel {
         const isDeleted = this.#actionBlockById.delete(id);
 
         // Update storage and tags/indexes
-        this.#onUpdateVarialbeWithActionBlocks();
+        this.#onUpdateVariableWithActionBlocks();
 
         return isDeleted;
     }
@@ -790,7 +830,7 @@ class ActionBlockModel {
         this.#actionBlockIdByTitle = new Map();
         this.#actionBlockById = new Map();
 
-        this.#onUpdateVarialbeWithActionBlocks();
+        this.#onUpdateVariableWithActionBlocks();
     }
 
     #addActionBlockTitleById(title) {
@@ -807,7 +847,7 @@ class ActionBlockModel {
         return newActionBlockId;
     }
 
-    #onUpdateVarialbeWithActionBlocks() {
+    #onUpdateVariableWithActionBlocks() {
         this.saveAsync(this.getActionBlocks());
         //this.#updateTagsIndexes();
         this.#updateTagsIndexesForMap();
@@ -904,14 +944,14 @@ class ActionBlockModel {
                     let tagLower = tag.toLowerCase().trim();
                     if (!tagLower) return;
 
-                    // Разбиваем конкретную фразу на слова.
+                    // Separate words of tag
                     let tagWords = that.#textManager.splitText(tagLower, ' ');
 
-                    // Проходим по каждому слову во фразе.
+                    // For each word in tag
                     tagWords.forEach((word, wordIndex) => {
                         if ( ! word) return;
 
-                        // Создаем структуру, если слова еще нет в индексе
+                        // Create a nested structure: word -> actionBlockId -> array of coordinates if not already present
                         if ( ! idsOfActionBlocksByTagWord[word]) {
                             idsOfActionBlocksByTagWord[word] = {};
                         }
@@ -919,7 +959,7 @@ class ActionBlockModel {
                             idsOfActionBlocksByTagWord[word][actionBlockId] = [];
                         }
 
-                        // Сохраняем точные координаты слова
+                        // Store the coordinates of the word in the tag for this action block
                         idsOfActionBlocksByTagWord[word][actionBlockId].push({
                             tagIndex: tagIndex,
                             wordIndex: wordIndex

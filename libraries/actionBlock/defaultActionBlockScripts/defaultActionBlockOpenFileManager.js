@@ -260,7 +260,7 @@
              * 3. Blocks with same title and same content -> ignored (already present).
              */
             function buildDialog(fileBlocks) {
-                var currentMap = yesSir.actionBlockController.model.getActionBlocks();
+                var currentMap = yesSir.actionBlockController.getActionBlocks();
                 var currentBlocks = currentMap instanceof Map ?
                     Array.from(currentMap.values()) :
                     currentBlocksFromObject(currentMap);

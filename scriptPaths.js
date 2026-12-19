@@ -17,7 +17,7 @@
     "./libraries/dialogWindow.js",
     "./libraries/dropdownManager.js",
     "./libraries/arrayManager.js",
-    "./libraries/inputDeviceManger.js",
+    // "./libraries/inputDeviceManger.js",
    
     "./libraries/nounNumber.js",
     "./libraries/idGenerator.js",

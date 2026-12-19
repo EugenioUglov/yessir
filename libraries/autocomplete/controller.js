@@ -7,7 +7,7 @@ class AutocompleteController {
   #model = model;
   #onSelect = onSelect;
 
-  bindApplyTags({ inputFieldsForAutocomplete, items}) {
+  bindApplyTags({ inputFieldsForAutocomplete, items }) {
     const that = this;
 
     applyTagsAutocompleteForInputFields({ inputFieldsForAutocomplete });

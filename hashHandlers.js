@@ -86,7 +86,7 @@ class HashHandlers {
             this.#search.clear();
             this.#search.show();
 
-            if (this.#actionBlockController.model.getActionBlocks().size > 0) {
+            if (this.#actionBlockController.getActionBlocks().size > 0) {
                 this.#actionBlockController.onOpenMainPageWithActionBlocks();
                 this.#actionBlockController.showActionBlocks();
             } else {
@@ -103,7 +103,7 @@ class HashHandlers {
 
         const idFromUrl = hashParamsInLowerCase.get('actionblock');
 
-        const actionBlock = yesSir.actionBlockController.executeActionBlockById(idFromUrl);
+        const actionBlock = this.#actionBlockController.executeActionBlockById(idFromUrl);
 
         if (!actionBlock) {
             console.error(`Action block with ID ${idFromUrl} not found.`);
@@ -165,7 +165,7 @@ class HashHandlers {
         }
 
         request = decodeURIComponent(request);
-        yesSir.actionBlockController.showActionBlocksByRequest(
+        this.#actionBlockController.showActionBlocksByRequest(
             request,
             isExecuteActionBlockByTitle
         );

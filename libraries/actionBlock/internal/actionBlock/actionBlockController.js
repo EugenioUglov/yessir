@@ -15,17 +15,16 @@
       modalBoxController,
       urlValidator
     ) {
-      this.dialogWindow = dialogWindow;
+      this.#dialogWindow = dialogWindow;
       this.noteController = noteController;
-      this.fileManager = fileManager;
       this.textManager = textManager;
       this.dataStorageService = dataStorageService;
-      this.mapDataStructure = mapDataStructure;
+      this.#mapDataStructure = mapDataStructure;
       this.scrollController = scrollController;
       this.#modalBoxController = modalBoxController;
       this.#urlValidator = urlValidator;
 
-      this.model = new ActionBlockModel(
+      this.#model = new ActionBlockModel(
         tagsNormalizer,
         textManager,
         dataStorageService,
@@ -33,10 +32,10 @@
         fileManager
       );
 
-      this.view = new ActionBlockView(
-        this.model.getActionNameEnum(),
-        this.model.getContentTypeDescriptionByActionEnum(),
-        this.model.actionDescriptionByActionName,
+      this.#view = new ActionBlockView(
+        this.#model.getActionNameEnum(),
+        this.#model.getContentTypeDescriptionByActionEnum(),
+        this.#model.actionDescriptionByActionName,
         fileManager,
         textManager,
         dropdownManager
@@ -45,6 +44,10 @@
       this.#bindViewEvenets();
     }
 
+    #model;
+    #view;
+    #dialogWindow;
+    #mapDataStructure;
     #urlValidator;
     #modalBoxController;
     #indexLastShowedActionBlock = 0;
@@ -100,19 +103,19 @@
     }
 
     bindClickBtnShowSettingsToCreateAdvancedActionBlock(handler) {
-      this.view.bindClickBtnShowSettingsToCreateAdvancedActionBlock(
+      this.#view.bindClickBtnShowSettingsToCreateAdvancedActionBlock(
         handler
       );
     }
 
     bindClickBtnShowSettingsToCreateNote(handler) {
-      this.view.bindClickBtnShowSettingsToCreateNote(
+      this.#view.bindClickBtnShowSettingsToCreateNote(
         handler
       );
     }
 
     bindClickBtnShowSettingsToCreateLink(handler) {
-      this.view.bindClickBtnShowSettingsToCreateLink(
+      this.#view.bindClickBtnShowSettingsToCreateLink(
         handler
       );
     };
@@ -169,43 +172,43 @@
     };
 
     #bindViewEvenets() {
-      this.view.bindClickBtnFixedPlus(
+      this.#view.bindClickBtnFixedPlus(
         this.switchStateMenuTypeActionBlocksToCreate
       );
-      this.view.bindClickBtnCreateActionBlock(
+      this.#view.bindClickBtnCreateActionBlock(
         this.#onClickBtnCreateActionBlock
       );
-      this.view.bindClickBtnCreateActionBlockWithAutomation(
+      this.#view.bindClickBtnCreateActionBlockWithAutomation(
         this.#onClickBtnCreateActionBlockWithAutomation
       );
-      this.view.bindClickBtnOpenActionBlockSettings(
+      this.#view.bindClickBtnOpenActionBlockSettings(
         this.openActionBlockSettings
       );
-      this.view.bindClickBtnSaveEditedActionBlock(
+      this.#view.bindClickBtnSaveEditedActionBlock(
         this.updateActionBlock
       );
-      this.view.bindClickBtnSaveQuicklyEditedActionBlock(
+      this.#view.bindClickBtnSaveQuicklyEditedActionBlock(
         this.updateQuicklyEditedActionBlock
       );
-      this.view.bindClickBtnDeleteActionBlock((title) => {
+      this.#view.bindClickBtnDeleteActionBlock((title) => {
         if (typeof this.#onClickBtnDeleteActionBlockHandler === 'function') {
             this.#onClickBtnDeleteActionBlockHandler(title);
           } else {
             this.deleteActionBlock(title);
         }
       });
-      this.view.bindClickBtnRewriteActionBlocks(
+      this.#view.bindClickBtnRewriteActionBlocks(
         this.rewriteActionBlocks
       );
-      this.view.bindClickBtnCreateDefaultActionBlocks(
+      this.#view.bindClickBtnCreateDefaultActionBlocks(
         this.updateDefaultActionBlocks
       );
 
-      this.view.bindClickBtnShowSettingsToCreateFolder(
+      this.#view.bindClickBtnShowSettingsToCreateFolder(
         this.showSettingsToCreateFolder
       );
 
-      this.view.bindClickBtnCancelSettings(
+      this.#view.bindClickBtnCancelSettings(
         this.closeActionBlockSettings
       );
     }
@@ -226,7 +229,7 @@
       const that = this;
       const nounNumber = new NounNumber();
 
-      if (this.model.isActionBlockExist(title)) {
+      if (this.#model.isActionBlockExist(title)) {
         alert('Action-Block with current title already exists. Title: ' + title);
 
         if (onEnd) onEnd(false);
@@ -365,7 +368,7 @@
     ) {
       const that = this;
       
-      if (this.model.isActionBlockExist(title)) {
+      if (this.#model.isActionBlockExist(title)) {
         alert('Action-Block with current title already exists. Title: ' + title);
 
         if (onEnd) onEnd(false);
@@ -423,7 +426,7 @@
             const actionBlock = that.getActionBlockByTitle(title);
 
             if (singularizedWords.length > 0) {
-              that.model.updateActionBlockByTitle(
+              that.#model.updateActionBlockByTitle(
                 title,
                 actionBlock.title,
                 [...actionBlock.tags, ...singularizedWords],
@@ -446,7 +449,7 @@
 
           if (actionBlock.imageURL != "" || receivedImg === "") return false;
 
-          that.model.updateActionBlockByTitle(
+          that.#model.updateActionBlockByTitle(
             title,
             actionBlock.title,
             actionBlock.tags,
@@ -490,7 +493,7 @@
 
           // Триггерим обновление UI/переменных
           // this.#onUpdateVarialbeWithActionBlocks();
-          that.model.updateActionBlockByTitle(
+          that.#model.updateActionBlockByTitle(
             title,
             actionBlock.title,
             actionBlock.tags,
@@ -539,15 +542,15 @@
         imageURL: image_URL,
       };
 
-      const isCreated = this.model.add(actionBlock);
+      const isCreated = this.#model.add({ actionBlockToAdd: actionBlock }).isSuccess;
 
       if (isCreated === false) {
         if (onEnd != undefined) onEnd(false);
         return false;
       }
 
-      this.view.closeSettings();
-      this.view.clearAllSettingsFields();
+      this.#view.closeSettings();
+      this.#view.clearAllSettingsFields();
       yesSir.hashHandlers.openPreviousPage();
 
       this.#onActionBlocksStorageUpdated();
@@ -557,81 +560,81 @@
     };
 
     getActionBlockByTitle(title) {
-      return this.model.getActionBlockByTitle(title);
+      return this.#model.getActionBlockByTitle(title);
     }
 
     setDefaultValuesForSettingsElementsActionBlock() {
-      this.view.setDefaultValuesForSettingsElementsActionBlock();
+      this.#view.setDefaultValuesForSettingsElementsActionBlock();
     }
 
     switchStateMenuTypeActionBlocksToCreate = () => {
-      if (this.model.isMenuCreateTypeActionBlockOpen) {
-        this.view.hideListOfTypeActionBlocksToCreate();
+      if (this.#model.isMenuCreateTypeActionBlockOpen) {
+        this.#view.hideListOfTypeActionBlocksToCreate();
       } else {
-        this.view.showListOfTypeActionBlocksToCreate();
+        this.#view.showListOfTypeActionBlocksToCreate();
       }
 
-      this.view.rotateFixedBtnPlus();
+      this.#view.rotateFixedBtnPlus();
 
-      this.model.isMenuCreateTypeActionBlockOpen =
-        !this.model.isMenuCreateTypeActionBlockOpen;
+      this.#model.isMenuCreateTypeActionBlockOpen =
+        !this.#model.isMenuCreateTypeActionBlockOpen;
     };
 
     showSettingsToCreateNote = () => {
       this.showSettingsToCreateActionBlock(
-        this.model.getActionNameEnum().showInfo
+        this.#model.getActionNameEnum().showInfo
       );
 
-      if (this.model.isMenuCreateTypeActionBlockOpen) {
+      if (this.#model.isMenuCreateTypeActionBlockOpen) {
         this.switchStateMenuTypeActionBlocksToCreate();
       }
     };
 
     showSettingsToCreateLink = () => {
       this.showSettingsToCreateActionBlock(
-        this.model.getActionNameEnum().openURL
+        this.#model.getActionNameEnum().openURL
       );
 
-      if (this.model.isMenuCreateTypeActionBlockOpen) {
+      if (this.#model.isMenuCreateTypeActionBlockOpen) {
         this.switchStateMenuTypeActionBlocksToCreate();
       }
     };
 
     showSettingsToCreateFolder = () => {
       this.showSettingsToCreateActionBlock(
-        this.model.getActionNameEnum().openFolder
+        this.#model.getActionNameEnum().openFolder
       );
 
-      if (this.model.isMenuCreateTypeActionBlockOpen) {
+      if (this.#model.isMenuCreateTypeActionBlockOpen) {
         this.switchStateMenuTypeActionBlocksToCreate();
       }
     };
 
     showSettingsToCreateAdvancedActionBlock = () => {
       this.showSettingsToCreateActionBlock(
-        this.model.getActionNameEnum().openURL
+        this.#model.getActionNameEnum().openURL
       );
 
-      if (this.model.isMenuCreateTypeActionBlockOpen) {
+      if (this.#model.isMenuCreateTypeActionBlockOpen) {
         this.switchStateMenuTypeActionBlocksToCreate();
       }
     };
 
     setActionBlocks(newActionBlocks) {
-      this.model.setActionBlocks(newActionBlocks);
+      this.#model.setActionBlocks(newActionBlocks);
     }
 
     getActionBlocks() {
-      return this.model.getActionBlocks();
+      return this.#model.getActionBlocks();
     }
 
     getActionBlocksByPhrase(phrase) {
-      return this.model.getByPhrase(phrase);
+      return this.#model.getByPhrase(phrase);
     }
 
     getAllActionBlocksInArray() {
       const actionBlocks_to_show = [];
-      const actionBlocks_map = this.model.getActionBlocks();
+      const actionBlocks_map = this.#model.getActionBlocks();
 
       for (const [key, value] of actionBlocks_map) {
         actionBlocks_to_show.push(value);
@@ -641,15 +644,15 @@
     }
 
     onShowMainPage() {
-      this.view.onShowMainPage();
+      this.#view.onShowMainPage();
     }
 
     onOpenMainPageWithoutActionBlocks() {
-      this.view.onOpenMainPageWithoutActionBlocks();
+      this.#view.onOpenMainPageWithoutActionBlocks();
     }
 
     onOpenMainPageWithActionBlocks() {
-      this.view.onOpenMainPageWithActionBlocks();
+      this.#view.onOpenMainPageWithActionBlocks();
     }
 
     showActionBlocks(
@@ -659,7 +662,7 @@
       const that = this;
 
       this.#onStartActionBlockOperationHandler?.();
-      this.view.hideActionBlocksContainer();
+      this.#view.hideActionBlocksContainer();
 
       this.#indexLastShowedActionBlock = 0;
 
@@ -673,18 +676,18 @@
         this.onOpenMainPageWithActionBlocks();
       }
 
-      this.view.onShowMainPage();
+      this.#view.onShowMainPage();
 
-      that.model.actionBlocks_to_show = actionBlocksToShow;
+      that.#model.actionBlocks_to_show = actionBlocksToShow;
 
-      this.view.clear();
+      this.#view.clear();
 
       let i = 0;
       
       for (const [
         key,
         actionBlock,
-      ] of that.model.actionBlocks_to_show.entries()) {
+      ] of that.#model.actionBlocks_to_show.entries()) {
         if (i >= countActionBlocksToShowAtTime - 1) {
           break;
         }
@@ -702,7 +705,7 @@
         this.#onClickBtnShowSettingsActionBlock
       );
 
-      that.view.showActionBlocksContainer();
+      that.#view.showActionBlocksContainer();
 
       this.#onEndActionBlockOperationHandler?.();
 
@@ -712,13 +715,13 @@
     }
 
     showActionBlocksContainer() {
-      this.view.showActionBlocksContainer();
+      this.#view.showActionBlocksContainer();
     }
 
     showActionBlocksFromStorage = () => {
       const that = this;
       
-      this.model.setActionBlocksFromUserStorage(
+      this.#model.setActionBlocksFromUserStorage(
         onSetActionBlocks,
         onUserStorageDifferentFromLocal
       );
@@ -729,7 +732,7 @@
 
       function onUserStorageDifferentFromLocal() {
         that.downloadFileWithActionBlocks(
-          that.model.getActionBlocksFromLocalStorageAsync()
+          that.#model.getActionBlocksFromLocalStorageAsync()
         ).then(() => { yesSir.hashObserver.init(); });
       }
     };
@@ -764,14 +767,14 @@
 
       // Get request text from input field and find possible search data.
       if (getRequestWithoutTags(request).trim() === "") {
-        actionBlocksToShow = [...this.model.getActionBlocks().values()];
+        actionBlocksToShow = [...this.#model.getActionBlocks().values()];
       } else {
-        actionBlocksToShow = this.model.getByPhrase(request);
+        actionBlocksToShow = this.#model.getByPhrase(request);
       }
       
 
       // Set Action-Block by title at the beginning. And remove this Action-Block from position where it was before.
-      const actionBlockByTitle = this.model.getActionBlockByTitle(request);
+      const actionBlockByTitle = this.#model.getActionBlockByTitle(request);
 
       if (actionBlockByTitle) {
         var index = actionBlocksToShow.indexOf(actionBlockByTitle);
@@ -791,7 +794,7 @@
           if (that.textManager.isSame(actionBlock.title.toLowerCase(), userRequest.toLowerCase())) {
             isActionBlockExist = true;
             that.executeActionBlockByTitle(actionBlock.title);
-            that.view.hidePage();
+            that.#view.hidePage();
             break;
           }
         }
@@ -912,7 +915,7 @@
     }
 
     showActionBlock(actionBlock) {
-      const actionBlockHTML = this.view.addOnPage(
+      const actionBlockHTML = this.#view.addOnPage(
         actionBlock.id,
         actionBlock
       );
@@ -924,7 +927,7 @@
     }
 
     executeActionBlockById(id) {
-      const actionBlock = this.model.getActionBlockById(id);
+      const actionBlock = this.#model.getActionBlockById(id);
 
       if (actionBlock) {
         this.executeActionBlockByTitle(actionBlock.title);
@@ -938,7 +941,7 @@
     executeActionBlockByTitle(title) {
       const that = this;
 
-      const actionBlock = this.model.getActionBlockByTitle(title);
+      const actionBlock = this.#model.getActionBlockByTitle(title);
 
       let actionNameOfActionBlock = actionBlock.action;
 
@@ -950,15 +953,15 @@
       }
 
       // Support old version with old action names.
-      // if (actionNameOfActionBlock === 'showAlert') actionNameOfActionBlock = this.model.getActionNameEnum().showInfo;
-      // else if (actionNameOfActionBlock === 'openUrl') actionNameOfActionBlock = this.model.getActionNameEnum().openURL;
+      // if (actionNameOfActionBlock === 'showAlert') actionNameOfActionBlock = this.#model.getActionNameEnum().showInfo;
+      // else if (actionNameOfActionBlock === 'openUrl') actionNameOfActionBlock = this.#model.getActionNameEnum().openURL;
 
       this.#scrollPositionOnExecuteBlock =
         this.scrollController.getScrollXY()[1];
 
       if (
-        actionNameOfActionBlock === this.model.getActionNameEnum().openURL ||
-        actionNameOfActionBlock === this.model.getActionNameEnum().openUrl
+        actionNameOfActionBlock === this.#model.getActionNameEnum().openURL ||
+        actionNameOfActionBlock === this.#model.getActionNameEnum().openUrl
       ) {
         const url = this.#urlValidator.getValidUrl(content);
 
@@ -973,22 +976,22 @@
       }
       // Action alertInfo must to include info option.
       else if (
-        actionNameOfActionBlock === this.model.getActionNameEnum().showInfo
+        actionNameOfActionBlock === this.#model.getActionNameEnum().showInfo
       ) {
         const isHTML = false;
 
         this.onPageContentChange();
-        this.view.showContentOfActionBlock();
+        this.#view.showContentOfActionBlock();
         this.noteController.openNote(content, actionBlock.title, isHTML);
 
-        this.model.actionBlockTitleBeforeUpdate = this.view.getNoteTitle();
+        this.#model.actionBlockTitleBeforeUpdate = this.#view.getNoteTitle();
 
-        this.view.hidePage();
+        this.#view.hidePage();
         // that.scrollController.setPositionTop();
 
         onNoteOpened();
       } else if (
-        actionNameOfActionBlock === this.model.getActionNameEnum().showHTML
+        actionNameOfActionBlock === this.#model.getActionNameEnum().showHTML
       ) {
         this.onPageContentChange();
         const isHTML = true;
@@ -997,16 +1000,16 @@
         this.noteController.openNote(content, actionBlock.title, isHTML);
 
         
-        this.model.actionBlockTitleBeforeUpdate = this.view.getNoteTitle();
+        this.#model.actionBlockTitleBeforeUpdate = this.#view.getNoteTitle();
 
         onNoteOpened();
 
-        this.view.showContentOfActionBlock();
+        this.#view.showContentOfActionBlock();
 
         // Set position top.
         that.scrollController.setPosition(0, 0);
       } else if (
-        actionNameOfActionBlock === this.model.getActionNameEnum().openFolder
+        actionNameOfActionBlock === this.#model.getActionNameEnum().openFolder
       ) {
         //console.log('open folder from actionblock');
         this.openFolder(i_actionBlock);
@@ -1026,14 +1029,14 @@
     }
 
     addOnPageNextActionBlocks() {
-      if (this.model.actionBlocks_to_show === undefined) {
+      if (this.#model.actionBlocks_to_show === undefined) {
         return;
       }
 
       let countActionBlocksCurr = 0;
       let maxCountActionBlocksToAddOnPage = 50;
 
-      const actionBlocks = this.model.actionBlocks_to_show;
+      const actionBlocks = this.#model.actionBlocks_to_show;
 
       let i;
 
@@ -1072,7 +1075,7 @@
           onSuccess,
           onError
       }) {
-        this.model.saveActionBlocksToDatabaseAsync({
+        this.#model.saveActionBlocksToDatabaseAsync({
           inputUsername: inputUsername, 
           inputPassword: inputPassword,
           database: database,
@@ -1089,7 +1092,7 @@
         onGetActionBlocks,
         onError
       }) {
-        this.model.getActionBlocksFromDatabaseAsync({
+        this.#model.getActionBlocksFromDatabaseAsync({
           inputUsername: inputUsername,
           inputPassword: inputPassword,
           database: database,
@@ -1099,7 +1102,7 @@
     }
 
     save(actionBlocks) {
-      this.model.saveAsync(actionBlocks);
+      this.#model.saveAsync(actionBlocks);
     }
 
     saveActionBlocksFromFile(contentOfFile) {
@@ -1111,7 +1114,7 @@
       }
 
       try {
-        actionBlocksFromFile = this.mapDataStructure.getParsed(contentOfFile);
+        actionBlocksFromFile = this.#mapDataStructure.getParsed(contentOfFile);
       } catch (error) {
         alert(
           "Content of file is not correct. File must contain an Action-Blocks data."
@@ -1120,11 +1123,11 @@
         return;
       }
 
-      this.model.setActionBlocks(actionBlocksFromFile);
+      this.#model.setActionBlocks(actionBlocksFromFile);
     }
 
     deleteAllActionBlocks() {
-      this.model.deleteActionBlocks();
+      this.#model.deleteActionBlocks();
       
       this.#onActionBlocksStorageUpdated();
     }
@@ -1140,7 +1143,7 @@
 
 
       try {
-        actionBlocksFromFile = this.mapDataStructure.getParsed(contentOfFile);
+        actionBlocksFromFile = this.#mapDataStructure.getParsed(contentOfFile);
       } catch (error) {
         alert(
           "Content of file is not correct. File must contain an Action-Blocks data."
@@ -1149,8 +1152,8 @@
         return;
       }
 
-      this.view.closeSettings();
-      this.model.setActionBlocks(actionBlocksFromFile);
+      this.#view.closeSettings();
+      this.#model.setActionBlocks(actionBlocksFromFile);
       this.scrollController.setPositionTop();
       this.showActionBlocks();
     };
@@ -1159,14 +1162,14 @@
       clickActionBlockHandler,
       clickSettingsActionBlockHandler
     ) {
-      this.view.bindClickActionBlock(
+      this.#view.bindClickActionBlock(
         clickActionBlockHandler,
         clickSettingsActionBlockHandler
       );
     }
 
     isActionBlocksPageActive() {
-      return this.view.isActionBlocksPageActive;
+      return this.#view.isActionBlocksPageActive;
     }
 
     rewriteActionBlocks = function () {
@@ -1177,7 +1180,7 @@
         "\n" +
         "Are you sure you want to replace it now?";
 
-      this.dialogWindow.confirmAlert(
+      this.#dialogWindow.confirmAlert(
         textConfirmWindow,
         onClickOkConfirm,
         onClickCancelConfirm
@@ -1186,7 +1189,7 @@
       function onClickOkConfirm() {
         that.modalLoadingService.show();
         $("#dialog_database_manager")[0].close();
-        that.model.setActionBlocks(that.model.actionBlocksFromDatabase);
+        that.#model.setActionBlocks(that.#model.actionBlocksFromDatabase);
         this.scrollController.setPositionTop();
         that.showActionBlocks();
         that.modalLoadingService.hide();
@@ -1202,7 +1205,7 @@
     updateActionBlock = (title, tags, selectedAction, content, imageURL) => {
       this.#onStartActionBlockOperationHandler?.();
 
-      const isUpdated = this.model.updateActionBlock(
+      const isUpdated = this.#model.updateActionBlock(
         title,
         tags,
         selectedAction,
@@ -1215,7 +1218,7 @@
       }
 
       yesSir.hashHandlers.setHashMain();
-      this.view.closeSettings();
+      this.#view.closeSettings();
 
       this.#onEndActionBlockOperationHandler?.();
     };
@@ -1224,13 +1227,13 @@
     updateQuicklyEditedActionBlock = ({title, content}) => {
       this.#onStartActionBlockOperationHandler?.();
 
-      const actionBlockBeforeUpdate = this.model.getActionBlockByTitle(this.model.actionBlockTitleBeforeUpdate);
+      const actionBlockBeforeUpdate = this.#model.getActionBlockByTitle(this.#model.actionBlockTitleBeforeUpdate);
 
       const tags = actionBlockBeforeUpdate.tags;
       const selected_action = actionBlockBeforeUpdate.action;
       const imageURL = actionBlockBeforeUpdate.imageURL;
 
-      const isUpdated = this.model.updateActionBlock(
+      const isUpdated = this.#model.updateActionBlock(
         title,
         tags,
         selected_action,
@@ -1245,11 +1248,11 @@
         return false;
       }
 
-      this.view.hideElementsOnUpdateQuicklyEditedActionBlock();
+      this.#view.hideElementsOnUpdateQuicklyEditedActionBlock();
 
       yesSir.hashHandlers.setHashMain();
-      this.view.closeSettings();
-      this.view.setDefaultValuesForSettingsElementsActionBlock();
+      this.#view.closeSettings();
+      this.#view.setDefaultValuesForSettingsElementsActionBlock();
       // Refresh Action-Blocks on page.
       this.scrollController.setPositionTop();
       this.showActionBlocks();
@@ -1262,13 +1265,13 @@
       const that = this;
       const isShowAlertOnError = false;
 
-      const actionBlocksToCreate = this.model.getDefaultActionBlocks();
+      const actionBlocksToCreate = this.#model.getDefaultActionBlocks();
 
       // Delete previous default Action-Blocks so they can be overwritten.
       // Use title because existing blocks in storage may have random UUIDs,
       // not the stable default-* id. Title is the unique key that blocks re-creation.
       for (const actionBlockToDelete of actionBlocksToCreate) {
-        this.model.deleteActionBlockByTitle(actionBlockToDelete.title);
+        this.#model.deleteActionBlockByTitle(actionBlockToDelete.title);
       }
 
       // Create default Action-Blocks.
@@ -1293,11 +1296,11 @@
     };
 
     deleteActionBlock(title) {
-      this.view.closeSettings();
+      this.#view.closeSettings();
 
-      this.model.deleteActionBlockByTitle(title);
-      // this.model.deleteActionBlockById(this.model.actionBlockIdCurrent);
-      // this.model.actionBlockIdCurrent = null;
+      this.#model.deleteActionBlockByTitle(title);
+      // this.#model.deleteActionBlockById(this.#model.actionBlockIdCurrent);
+      // this.#model.actionBlockIdCurrent = null;
 
 
       this.#onActionBlocksStorageUpdated();
@@ -1306,10 +1309,10 @@
     openFolder(actionBlockTitle) {
       // !!! not tested
       // OLD
-      // const actionBlocks = this.model.getActionBlocks();
+      // const actionBlocks = this.#model.getActionBlocks();
       // const actionBlock = actionBlocks.get(actionBlock_title);
       // NEW
-      const actionBlock = this.model.getActionBlockByTitle(actionBlockTitle);
+      const actionBlock = this.#model.getActionBlockByTitle(actionBlockTitle);
       const tagsToSearch = actionBlock.content;
 
       let actionBlocksToShow;
@@ -1319,9 +1322,9 @@
         return;
       }
 
-      this.view.clear();
+      this.#view.clear();
       // Get command text from input field and find possible search data.
-      actionBlocksToShow = this.model.getByPhrase(tagsToSearch);
+      actionBlocksToShow = this.#model.getByPhrase(tagsToSearch);
 
 
       this.scrollController.setPositionTop();
@@ -1342,23 +1345,23 @@
     showSettingsToCreateActionBlock = (actionName) => {
       this.#scrollPositionOnExecuteBlock =
         this.scrollController.getScrollXY()[1];
-      this.model.action_for_new_actionBlock = actionName;
+      this.#model.action_for_new_actionBlock = actionName;
 
-      this.view.showSettingsToCreateActionBlock(actionName);
+      this.#view.showSettingsToCreateActionBlock(actionName);
       this.onPageContentChange();
     };
 
     openActionBlockSettingsById = (id) => {
       const that = this;
 
-      const actionBlock = this.model.getActionBlockById(id);
+      const actionBlock = this.#model.getActionBlockById(id);
       yesSir.hashHandlers.openSettingsActionBlockPage(id);
-      this.model.actionBlockTitleBeforeUpdate = actionBlock.title;
-      this.model.actionBlockIdCurrent = id;
+      this.#model.actionBlockTitleBeforeUpdate = actionBlock.title;
+      this.#model.actionBlockIdCurrent = id;
 
       this.onPageContentChange();
       const elementsToShow =
-        this.view.showElementsToEditActionBlock(actionBlock);
+        this.#view.showElementsToEditActionBlock(actionBlock);
 
       elementsToShow.forEach((element) => {
         yesSir.domElementsVisibility.showElement(element);
@@ -1368,12 +1371,12 @@
     openActionBlockSettings = (title) => {
       const that = this;
 
-      const actionBlock = this.model.getActionBlockByTitle(title);
+      const actionBlock = this.#model.getActionBlockByTitle(title);
       yesSir.hashHandlers.openSettingsActionBlockPage(actionBlock.id);
-      this.model.actionBlockTitleBeforeUpdate = title;
+      this.#model.actionBlockTitleBeforeUpdate = title;
       this.onPageContentChange();
       const elementsToShow =
-        this.view.showElementsToEditActionBlock(actionBlock);
+        this.#view.showElementsToEditActionBlock(actionBlock);
 
       elementsToShow.forEach((element) => {
         yesSir.domElementsVisibility.showElement(element);
@@ -1381,15 +1384,15 @@
     };
 
     clearAllSettingsFields() {
-      this.view.clearAllSettingsFields();
+      this.#view.clearAllSettingsFields();
     }
 
     onPageContentChange() {
-      if (this.model.isMenuCreateTypeActionBlockOpen) {
+      if (this.#model.isMenuCreateTypeActionBlockOpen) {
         this.switchStateMenuTypeActionBlocksToCreate();
       }
       
-      this.view.onPageContentChange();
+      this.#view.onPageContentChange();
     }
     
     #onClickBtnShowSettingsActionBlock = (actionBlockId) => {
@@ -1405,10 +1408,10 @@
     }
 
     #onClickActionBlock = (title) => {
-      let actionBlock = this.model.getActionBlockByTitle(title);
+      let actionBlock = this.#model.getActionBlockByTitle(title);
       if (
-        actionBlock.action === this.model.getActionNameEnum().openURL ||
-        actionBlock.action === this.model.getActionNameEnum().openUrl
+        actionBlock.action === this.#model.getActionNameEnum().openURL ||
+        actionBlock.action === this.#model.getActionNameEnum().openUrl
       ) {
 
         const url = this.#urlValidator.getValidUrl(actionBlock.content);
@@ -1425,14 +1428,14 @@
         yesSir.hashHandlers.openActionBlockPageById(actionBlock.id);
       }
 
-      if (this.model.isMenuCreateTypeActionBlockOpen)
+      if (this.#model.isMenuCreateTypeActionBlockOpen)
         this.switchStateMenuTypeActionBlocksToCreate();
     };
     
     #showSettingsToCreateActionBlock() {
       const that = this;
 
-      const viewElementsToShow = this.view.showSettingsToCreateActionBlock();
+      const viewElementsToShow = this.#view.showSettingsToCreateActionBlock();
       viewElementsToShow.forEach((element) => {
         // yesSir.hashObserver.showElement(element);
       });

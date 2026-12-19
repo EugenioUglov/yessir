@@ -1,7 +1,9 @@
 class DataStorageView {
     constructor (dialogWindow) {
-        this.dialogWindow = dialogWindow;
+        this.#dialogWindow = dialogWindow;
     }
+
+    #dialogWindow;
 
     showDataStorageSettings() {
         $('#elements_for_data_storage').show();
@@ -30,7 +32,7 @@ class DataStorageView {
                 if (cancelClickHandler) cancelClickHandler();
             }
         
-            that.dialogWindow.confirmAlert(text_confirm_window, onClickOkConfirm, onClickCancelConfirm);
+            that.#dialogWindow.confirmAlert(text_confirm_window, onClickOkConfirm, onClickCancelConfirm);
         });
     }
 
@@ -63,7 +65,7 @@ class DataStorageView {
                 if (cancelClickHandler) cancelClickHandler();
             }
         
-            that.dialogWindow.confirmAlert(text_confirm_window, onClickOkConfirm, onClickCancelConfirm);
+            that.#dialogWindow.confirmAlert(text_confirm_window, onClickOkConfirm, onClickCancelConfirm);
         });
     }
 

@@ -5,7 +5,7 @@ class YesSir {
 
       
       const { default: TagsNormalizer }  = await import(
-        "https://cdn.jsdelivr.net/npm/tags-normalizer@1.0.1/dist/tags-normalizer.mjs"
+        "https://cdn.jsdelivr.net/npm/tags-normalizer@2.0.0/dist/tags-normalizer.mjs"
       );
           
       const tagsNormalizer = new TagsNormalizer();
@@ -44,7 +44,6 @@ class YesSir {
 
       this.speakerManager = new TextToSpeechSynthesizer();
       this.dropdownManager = new DropdownManager();
-      // this.mapDataStructure = new MapDataStructure();
       this.arrayManager = new ArrayManager();
       this.domElementsVisibility = new DomElementsVisibility();
 

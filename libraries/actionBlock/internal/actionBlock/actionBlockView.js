@@ -12,7 +12,7 @@ class ActionBlockView {
     this.actionDescriptionByActionName = actionDescriptionByActionName;
 
     this.fileManager = fileManager;
-    this.textManager = textManager;
+    this.#textManager = textManager;
     this.dropdownManager = dropdownManager;
 
     const dropdownSelectActionForCreateContainer = $(
@@ -32,6 +32,8 @@ class ActionBlockView {
 
     this.setEventListeners();
   }
+
+  #textManager;
 
   
   addOnPage(
@@ -412,7 +414,7 @@ class ActionBlockView {
       // Get title value.
       const inputFielditle =
         settingsActionBlockContainer.find(".input_field_title");
-      let title = this.textManager.getTextInOneLine(inputFielditle.val());
+      let title = this.#textManager.getTextInOneLine(inputFielditle.val());
 
       // Get content.
       const inputFieldInfoContainer = settingsActionBlockContainer.find(
@@ -426,8 +428,8 @@ class ActionBlockView {
           return false;
         }
 
-        const firstLineContent = this.textManager.getFirstLine(content);
-        const firstTenWordsOfFirstLineContent = this.textManager.getWords(
+        const firstLineContent = this.#textManager.getFirstLine(content);
+        const firstTenWordsOfFirstLineContent = this.#textManager.getWords(
           firstLineContent,
           0,
           10
@@ -490,7 +492,7 @@ class ActionBlockView {
       // Get title value.
       const inputFieldTitle =
         settingsActionBlockContainer.find(".input_field_title");
-      let title = this.textManager.getTextInOneLine(inputFieldTitle.val());
+      let title = this.#textManager.getTextInOneLine(inputFieldTitle.val());
 
       // Get content.
       const inputFieldInfoContainer = settingsActionBlockContainer.find(
@@ -504,8 +506,8 @@ class ActionBlockView {
           return false;
         }
 
-        const firstLineContent = this.textManager.getFirstLine(content);
-        const firstTenWordsOfFirstLineContent = this.textManager.getWords(
+        const firstLineContent = this.#textManager.getFirstLine(content);
+        const firstTenWordsOfFirstLineContent = this.#textManager.getWords(
           firstLineContent,
           0,
           10
@@ -596,26 +598,10 @@ class ActionBlockView {
       let tags = tags_from_input_field;
 
       /*
-            // Change all new lines to symbol ","
-            let tags_without_new_line = tags_with_title.replaceAll('\n', ',');
-            tags_without_new_line = tags_without_new_line.toLowerCase();
-            tags = textManager.getArrayByText(tags_without_new_line);
-            
-        
-            // Delete empty symbols from sides in text.
-            for (const i_tag in tags) {
-                tags[i_tag] = tags[i_tag].trim();
-                // console.log(tags[i_tag]);
-            }
-            // console.log('tags array", tags);
-        
-            // Delete same tags.
-            let tags_set = new Set(tags);
-            // console.log('tags_set", tags_set);
-            
-            tags = Array.from(tags_set);
-            // console.log('tags array from set", tags);
-            */
+      // Change all new lines to symbol ","
+      let tags_without_new_line = tags_with_title.replaceAll('\n', ',');
+      tags_without_new_line = tags_without_new_line.toLowerCase();
+      */
 
       // Action.
       const dropdownSelectActionForUpdate = $(
