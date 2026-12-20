@@ -426,7 +426,7 @@
             const actionBlock = that.getActionBlockByTitle(title);
 
             if (singularizedWords.length > 0) {
-              that.#model.updateActionBlockByTitle(
+              const result = that.#model.updateActionBlockByTitle(
                 title,
                 actionBlock.title,
                 [...actionBlock.tags, ...singularizedWords],
@@ -434,6 +434,10 @@
                 actionBlock.content,
                 receivedImg
               );
+
+              if (result.isSuccess === false) {
+                alert("Failed to update Action Block: " + title + ". Reason: " + result.message);
+              }
             }
         });
       }
@@ -449,7 +453,7 @@
 
           if (actionBlock.imageURL != "" || receivedImg === "") return false;
 
-          that.#model.updateActionBlockByTitle(
+          const result = that.#model.updateActionBlockByTitle(
             title,
             actionBlock.title,
             actionBlock.tags,
@@ -457,6 +461,10 @@
             actionBlock.content,
             receivedImg
           );
+
+          if (result.isSuccess === false) {
+            alert("Failed to update Action Block: " + title + ". Reason: " + result.message);
+          }
         });
       }
 
@@ -542,9 +550,9 @@
         imageURL: image_URL,
       };
 
-      const isCreated = this.#model.add({ actionBlockToAdd: actionBlock }).isSuccess;
+      const actionBlockCreationResult = this.#model.add({ actionBlockToAdd: actionBlock });
 
-      if (isCreated === false) {
+      if (actionBlockCreationResult.isSuccess === false) {
         if (onEnd != undefined) onEnd(false);
         return false;
       }

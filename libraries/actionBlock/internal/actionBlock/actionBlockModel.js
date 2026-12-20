@@ -435,10 +435,10 @@ class ActionBlockModel {
 
         const titleValidationInfo = getTitleValidationInfo(actionBlockToAdd.title); 
         if (titleValidationInfo.isValid === false) {
-                return {
-                    actionBlock: actionBlockToAdd, 
-                    message: titleValidationInfo.message, 
-                    isSuccess: false
+            return {
+                actionBlock: actionBlockToAdd, 
+                message: titleValidationInfo.message, 
+                isSuccess: false
             };
         }
 
@@ -704,10 +704,11 @@ class ActionBlockModel {
             imageURL: image_URL
         };
 
-        const isCreated = this.add({ actionBlockToAdd: action_block });
+        const actionBlockCreationResult = this.add({ actionBlockToAdd: action_block });
     
-        if ( ! isCreated) {
+        if ( ! actionBlockCreationResult.isSuccess) {
             alert('ERROR! Action-Bclok hasn\'t been created.');
+            alert(actionBlockCreationResult.message);
             return false;
         }
 
@@ -722,31 +723,35 @@ class ActionBlockModel {
             tags += newTitle + ", " + titleWithoutSymbols;
         }
 
-        
         return true;
     }
 
     
     updateActionBlockByTitle(oldTitle, title, tags, action, content, image_URL) {
-        // Check new title validation.
+        const result = { isSuccess: true, message: '' };
+
+        // Check new title validation
         if (oldTitle.toLowerCase() != title.toLowerCase()) {
             const isActionBlockExistsByTitle = this.getActionBlockByTitle(title);
             
             if (isActionBlockExistsByTitle) {
-                alert('Action-Block with current title already exists. Title: ' + title);
-                return false;
+                result.isSuccess = false;
+                result.message = 'Action-Block with current title already exists. Title: ' + title;
+
+                return result;
             }
 
             addTitleToTags();
         }
 
-        // const isDeleted = this.deleteActionBlockByTitle(oldTitle);
         const isDeleted = this.deleteActionBlockById(this.actionBlockIdCurrent.id);
         this.actionBlockIdCurrent = null;
 
         if ( ! isDeleted) {
-            alert('ERROR! Action-Block hasn\'t been deleted');
-            return false;
+            result.isSuccess = false;
+            result.message = 'ERROR! Action-Block hasn\'t been deleted';
+
+            return result;
         }
         
         const actionBlock =
@@ -758,15 +763,14 @@ class ActionBlockModel {
             imageURL: image_URL
         };
 
-        const isCreated = this.add({ actionBlockToAdd: actionBlock });
+        const actionBlockCreationResult = this.add({ actionBlockToAdd: actionBlock });
     
-        if ( ! isCreated) {
-            alert('ERROR! Action-Bclok hasn\'t been created.');
-            return false;
-        }
+        if ( ! actionBlockCreationResult.isSuccess) {
+            result.isSuccess = false;
+            result.message = 'ERROR! Action-Bclok hasn\'t been created.\n' + actionBlockCreationResult.message;
 
-        return true;
-        
+            return result;
+        }
 
         function addTitleToTags() {
             // Add new tag getting text from title.
@@ -778,6 +782,8 @@ class ActionBlockModel {
             // Add new tag getting text from title.
             tags += title + ", " + titleWithoutSymbols;
         }
+
+        return result;
     }
 
     deleteActionBlockByTitle(title) {
@@ -786,7 +792,6 @@ class ActionBlockModel {
         if (this.getActionBlockByTitle(normalizedTitle) === undefined) {
             return false;
         }
-
 
         const actionBlockId = this.getActionBlockByTitle(normalizedTitle).id;
 
@@ -969,9 +974,6 @@ class ActionBlockModel {
 
 
 
-
-
-
                 // For all tags.
                 // for (const tag of tags) {
                 //     let tagLowerCase = tag.toLowerCase();
@@ -1001,12 +1003,6 @@ class ActionBlockModel {
                 //         indexesActionBlocksByTag[tagWord].push(indexActionBlock);
                 //     }
                 // }
-
-
-
-
-
-
 
 
 
