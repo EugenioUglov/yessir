@@ -333,6 +333,17 @@ class ActionBlockModel {
         }
     }
 
+    getAllActionBlocksInArray() {
+        const actionBlocksToShow = [];
+        const actionBlocksMap = this.getActionBlocks();
+
+        for (const [key, value] of actionBlocksMap) {
+            actionBlocksToShow.push(value);
+        }
+        
+        return Array.from(actionBlocksToShow).reverse();
+    }
+
     getDefaultActionBlocks = function() {
         const defaultActionBlocks = new DefaultActionBlocks();
         return defaultActionBlocks.getDefaultActionBlocks(); 
@@ -359,6 +370,103 @@ class ActionBlockModel {
         };
         
         return CONTENT_TYPE_DESCRIPTION_BY_ACTION_ENUM;
+    }
+
+    getFilteredActionBlocksByTags({ actionBlocksToShow, plusTags = [], minusTags = [], exactTags = [], isExactWordMatch = false }) {
+        // Helper function to escape special characters in a string for use in a regular expression
+        const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+        // Helper function to check if a tag matches the search criteria
+        const isMatch = (targetTag, searchTag) => {
+            if (isExactWordMatch) {
+            const escaped = escapeRegExp(searchTag);
+            const regex = new RegExp(`\\b${escaped}\\b`, 'i');
+            return regex.test(targetTag);
+            }
+            return targetTag.includes(searchTag);
+        };
+
+        return actionBlocksToShow.filter(block => {
+            // 1. Make all block tags lowercase and trimmed for comparison
+            const blockTags = (block.tags || []).map(tag => tag.toLowerCase().trim());
+
+            // 2. All plusTags must match at least one block tag
+            const matchesPlus = plusTags.every(plusTag => {
+            const cleanPlus = plusTag.toLowerCase().trim();
+            return blockTags.some(tag => isMatch(tag, cleanPlus));
+            });
+
+
+            // 3. All exactTags must fully match at least one block tag
+            const matchesExact = exactTags.every(exactTag => {
+            const cleanExact = exactTag.toLowerCase().trim();
+
+            return blockTags.some(tag => tag === cleanExact);
+            });
+
+            // 4. Not a single minusTag should match any of the block tags
+            const matchesMinus = minusTags.some(minusTag => {
+            const cleanMinus = minusTag.toLowerCase().trim();
+            return blockTags.some(tag => isMatch(tag, cleanMinus));
+            });
+
+            return (plusTags.length === 0 || matchesPlus) && 
+                (exactTags.length === 0 || matchesExact) && 
+                !matchesMinus;
+        });
+    }
+
+    getStringWithAdditionalStringWithoutSymbols(str) {
+        // Separate phrase by words and leave only those that contain special characters
+        const cleanedWords = str
+          .split(' ')
+          .filter(word => /[^\p{L}\p{N}]/u.test(word)) // Leave only words that contain special characters
+          .map(word => word.replace(/[^\p{L}\p{N}]/gu, ' ')); // Remove special characters from them
+
+        // If there were words with special characters, add them to the end of the original string
+        if (cleanedWords.length > 0) {
+          return `${str} ${cleanedWords.join(' ')}`;
+        }
+
+        return str;
+    }
+
+    getTagsFromRequest(request) {
+        // 1. Find all exact tags of the form ="tag"
+        const exactStrings = [...request.matchAll(/="([^"]*)"/g)]
+            .map(match => match[1])
+            .filter(str => str.length > 0);
+
+        // Removed exact tags from the string so they are not captured by regular quotes
+        let remainingRequest = request.replace(/="[^"]*"/g, '');
+
+        // 2. Find all minus tags and save them
+        const minusStrings = [...remainingRequest.matchAll(/-"([^"]*)"/g)]
+            .map(match => match[1])
+            .filter(str => str.length > 0);
+
+        // 3. Remove all minus tags along with their minus signs from the string
+        remainingRequest = remainingRequest.replace(/-"[^"]*"/g, '');
+
+        // 4. Now in the remaining string we search for regular plus tags in quotes
+        const plusStrings = [...remainingRequest.matchAll(/"([^"]*)"/g)]
+            .map(match => match[1])
+            .filter(str => str.length > 0);
+
+        return { plusStrings, minusStrings, exactStrings };
+    }
+
+    /**
+     * Function for removing tags from the request. Returns the request string without exact tags, trimmed and with multiple spaces replaced by a single space.
+     * 
+     * @param {string} request - The request string from which tags need to be removed.
+     * @returns {string} - The request string without tags, trimmed and with multiple spaces replaced by a single space.
+    */
+    getRequestWithoutTags(request) {
+        return request
+          .replace(/(?:=|-)?"[^"]*"/g, '') // Removes ="tag", -"tag" and "tag"
+          .trim()                          // Removes spaces at the beginning and end
+          .replace(/\s+/g, ' ');           // Replaces multiple consecutive spaces with a single space
     }
 
     setActionBlocks(actionBlocksMapNew) {

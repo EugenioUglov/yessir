@@ -51,7 +51,7 @@
     #urlValidator;
     #modalBoxController;
     #indexLastShowedActionBlock = 0;
-    #scrollPositionOnExecuteBlock = 0;
+    #lastScrollPositionWithActionBlocks = 0;
     #onStartActionBlockOperationHandler;
     #onEndActionBlockOperationHandler;
     #onActionBlockShowedHandler;
@@ -658,16 +658,7 @@
       return this.#model.getByPhrase(phrase);
     }
 
-    getAllActionBlocksInArray() {
-      const actionBlocks_to_show = [];
-      const actionBlocks_map = this.#model.getActionBlocks();
 
-      for (const [key, value] of actionBlocks_map) {
-        actionBlocks_to_show.push(value);
-      }
-    
-      return Array.from(actionBlocks_to_show).reverse();
-    }
 
     onShowMainPage() {
       this.#view.onShowMainPage();
@@ -693,7 +684,7 @@
       this.#indexLastShowedActionBlock = 0;
 
       if (actionBlocksToShow === undefined) {
-        actionBlocksToShow = this.getAllActionBlocksInArray();
+        actionBlocksToShow = this.#model.getAllActionBlocksInArray();
       }
 
       if (!actionBlocksToShow || actionBlocksToShow.size === 0) {
@@ -704,7 +695,7 @@
 
       this.#view.onShowMainPage();
 
-      that.#model.actionBlocks_to_show = actionBlocksToShow;
+      that.#model.actionBlocksToShow = actionBlocksToShow;
 
       this.#view.clear();
 
@@ -713,11 +704,10 @@
       for (const [
         key,
         actionBlock,
-      ] of that.#model.actionBlocks_to_show.entries()) {
+      ] of that.#model.actionBlocksToShow.entries()) {
         if (i >= countActionBlocksToShowAtTime - 1) {
           break;
         }
-
 
         that.showActionBlock(actionBlock);
 
@@ -782,17 +772,19 @@
         return;
       }
 
-      const { plusStrings, minusStrings, exactStrings } = getTagsFromRequest(request);
+      const { plusStrings, minusStrings, exactStrings } = this.#model.getTagsFromRequest(request);
 
       plusTags = plusStrings;
       minusTags = minusStrings;
       exactTags = exactStrings;
 
+      const requestWithoutTags = this.#model.getRequestWithoutTags(request);
+
       // Add to request string with no symbols.
-      request = getStringWithAdditionalStringWithoutSymbols(getRequestWithoutTags(request));
+      request = this.#model.getStringWithAdditionalStringWithoutSymbols(requestWithoutTags);
 
       // Get request text from input field and find possible search data.
-      if (getRequestWithoutTags(request).trim() === "") {
+      if (requestWithoutTags.trim() === "") {
         actionBlocksToShow = [...this.#model.getActionBlocks().values()];
       } else {
         actionBlocksToShow = this.#model.getByPhrase(request);
@@ -810,7 +802,7 @@
       }
       //
 
-      actionBlocksToShow = getFilteredActionBlocksByTags({ actionBlocksToShow, plusTags, minusTags, exactTags });
+      actionBlocksToShow = this.#model.getFilteredActionBlocksByTags({ actionBlocksToShow, plusTags, minusTags, exactTags });
 
       if (isExecuteActionBlockByTitle) {
         let isActionBlockExist = false;
@@ -839,101 +831,11 @@
 
       // IF has been found just one infoObject THEN execute action.
       /*
-      if (actionBlocks_to_show.length === 1) {
-          let infoObj = actionBlocks_to_show[0];
+      if (actionBlocksToShow.length === 1) {
+          let infoObj = actionBlocksToShow[0];
           actionBlockController.executeActionBlock(infoObj);
       }
       */
-      function getFilteredActionBlocksByTags({ actionBlocksToShow, plusTags = [], minusTags = [], exactTags = [], isExactWordMatch = false }) {
-        // Хелпер для экранирования спецсимволов RegExp
-        const escapeRegExp = (string) => string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-        // Хелпер для проверки совпадения обычного тега
-        const isMatch = (targetTag, searchTag) => {
-          if (isExactWordMatch) {
-            const escaped = escapeRegExp(searchTag);
-            const regex = new RegExp(`\\b${escaped}\\b`, 'i');
-            return regex.test(targetTag);
-          }
-          return targetTag.includes(searchTag);
-        };
-
-        return actionBlocksToShow.filter(block => {
-          // 1. Приводим все теги блока к нижнему регистру
-          const blockTags = (block.tags || []).map(tag => tag.toLowerCase().trim());
-
-          // 2. Все plusTags должны совпасть хотя бы с одним тегом блока
-          const matchesPlus = plusTags.every(plusTag => {
-            const cleanPlus = plusTag.toLowerCase().trim();
-            return blockTags.some(tag => isMatch(tag, cleanPlus));
-          });
-
-
-          // 3. Все exactTags должны полностью совпадать хотя бы с одним тегом блока
-          const matchesExact = exactTags.every(exactTag => {
-            const cleanExact = exactTag.toLowerCase().trim();
-
-            return blockTags.some(tag => tag === cleanExact);
-          });
-
-          // 4. Ни один из minusTags не должен совпасть ни с одним тегом блока
-          const matchesMinus = minusTags.some(minusTag => {
-            const cleanMinus = minusTag.toLowerCase().trim();
-            return blockTags.some(tag => isMatch(tag, cleanMinus));
-          });
-
-          return (plusTags.length === 0 || matchesPlus) && 
-                (exactTags.length === 0 || matchesExact) && 
-                !matchesMinus;
-        });
-      }
-      
-      function getStringWithAdditionalStringWithoutSymbols(str) {
-        // Разбиваем строку на слова и оставляем только те, в которых есть спецсимволы
-        const cleanedWords = str
-          .split(' ')
-          .filter(word => /[^\p{L}\p{N}]/u.test(word)) // Оставляем слова со спецсимволами
-          .map(word => word.replace(/[^\p{L}\p{N}]/gu, ' ')); // Удаляем из них спецсимволы
-
-        // Если были слова со спецсимволами, добавляем их в конец исходной строки
-        if (cleanedWords.length > 0) {
-          return `${str} ${cleanedWords.join(' ')}`;
-        }
-
-        return str;
-      }
-
-      function getTagsFromRequest(request) {
-        // 1. Находим все exact-теги вида ="tag"
-        const exactStrings = [...request.matchAll(/="([^"]*)"/g)]
-            .map(match => match[1])
-            .filter(str => str.length > 0);
-
-        // Удаляем exact-теги из строки, чтобы они не перехватились обычными кавычками
-        let remainingRequest = request.replace(/="[^"]*"/g, '');
-
-        // 2. Находим все минус-теги и сохраняем их.
-        const minusStrings = [...remainingRequest.matchAll(/-"([^"]*)"/g)]
-            .map(match => match[1])
-            .filter(str => str.length > 0);
-
-        // 3. Удаляем из строки все минус-теги вместе с их минусами.
-        remainingRequest = remainingRequest.replace(/-"[^"]*"/g, '');
-
-        // 4. Теперь в оставшейся строке ищем обычные плюс-теги в кавычках.
-        const plusStrings = [...remainingRequest.matchAll(/"([^"]*)"/g)]
-            .map(match => match[1])
-            .filter(str => str.length > 0);
-
-        return { plusStrings, minusStrings, exactStrings };
-      }
-      // Функция для удаления тегов из запроса.
-      function getRequestWithoutTags(request) {
-        return request
-          .replace(/(?:=|-)?"[^"]*"/g, '') // Удаляет ="tag", -"tag" и "tag"
-          .trim()                          // Убирает пробелы в начале и конце
-          .replace(/\s+/g, ' ');           // Заменяет несколько пробелов подряд на один
-      }
     }
 
     getIndexLastShowedActionBlock() {
@@ -949,7 +851,7 @@
 
 
     getScrollPositionOnExecuteBlock() {
-      return this.#scrollPositionOnExecuteBlock;
+      return this.#lastScrollPositionWithActionBlocks;
     }
 
     executeActionBlockById(id) {
@@ -982,7 +884,7 @@
       // if (actionNameOfActionBlock === 'showAlert') actionNameOfActionBlock = this.#model.getActionNameEnum().showInfo;
       // else if (actionNameOfActionBlock === 'openUrl') actionNameOfActionBlock = this.#model.getActionNameEnum().openURL;
 
-      this.#scrollPositionOnExecuteBlock =
+      this.#lastScrollPositionWithActionBlocks =
         this.scrollController.getScrollXY()[1];
 
       if (
@@ -1055,20 +957,18 @@
     }
 
     addOnPageNextActionBlocks() {
-      if (this.#model.actionBlocks_to_show === undefined) {
+      if (this.#model.actionBlocksToShow === undefined) {
         return;
       }
 
       let countActionBlocksCurr = 0;
       let maxCountActionBlocksToAddOnPage = 50;
 
-      const actionBlocks = this.#model.actionBlocks_to_show;
+      const actionBlocks = this.#model.actionBlocksToShow;
 
       let i;
 
       this.#onStartActionBlockOperationHandler?.();
-
-      // console.log('this.#index_last_showed_actionBlock', this.#index_last_showed_actionBlock);
 
       for (
         i = this.#indexLastShowedActionBlock;
@@ -1357,10 +1257,10 @@
       this.showActionBlocks(actionBlocksToShow);
 
       /*
-          if (actionBlocks_to_show.length === 1) {
+          if (actionBlocksToShow.length === 1) {
               // Open the first infoObject
       
-              let infoObj = actionBlocks_to_show[0];
+              let infoObj = actionBlocksToShow[0];
               this.executeActionBlock(infoObj);
           }
           */
@@ -1369,7 +1269,7 @@
 
 
     showSettingsToCreateActionBlock = (actionName) => {
-      this.#scrollPositionOnExecuteBlock =
+      this.#lastScrollPositionWithActionBlocks =
         this.scrollController.getScrollXY()[1];
       this.#model.action_for_new_actionBlock = actionName;
 
@@ -1422,7 +1322,7 @@
     }
     
     #onClickBtnShowSettingsActionBlock = (actionBlockId) => {
-      this.#scrollPositionOnExecuteBlock =
+      this.#lastScrollPositionWithActionBlocks =
         this.scrollController.getScrollXY()[1];
 
 
