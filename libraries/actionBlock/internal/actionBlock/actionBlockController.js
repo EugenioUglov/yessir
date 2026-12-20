@@ -57,6 +57,7 @@
     #onActionBlockShowedHandler;
     #onClickBtnDeleteActionBlockHandler;
     #onActionBlockCreatedHandler;
+    #onClickBtnCancelSettingsHandler;
 
     static async init({ settingsActionBlockTargetId }) {
       await import("https://cdn.jsdelivr.net/npm/project-asset-loader/dist/project-asset-loader.umd.js");
@@ -77,6 +78,14 @@
      */
     bindOnClickBtnDeleteActionBlockHandler(handler) {
       this.#onClickBtnDeleteActionBlockHandler = handler;
+    }
+
+    /**
+     * Optional method. Set custom handler to cancel Action-Block settings.
+     * @param {Function} [handler]
+     */
+    bindOnClickBtnCancelSettings(handler) {
+      this.#onClickBtnCancelSettingsHandler = handler;
     }
 
     /**
@@ -218,12 +227,12 @@
       );
 
       this.#view.bindClickBtnCancelSettings(
-        this.closeActionBlockSettings
+        this.#closeActionBlockSettings
       );
     }
 
-    closeActionBlockSettings = () => {
-      yesSir.hashHandlers.openPreviousPage();
+    #closeActionBlockSettings = () => {
+      this.#onClickBtnCancelSettingsHandler?.();
     };
 
     

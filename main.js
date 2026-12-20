@@ -189,6 +189,10 @@ let yesSir;
       loaderController.startLoading();
     });
 
+    bindOnClickBtnCancelSettingsHandler(() => {
+      yesSir.hashHandlers.openPreviousPage();
+    });
+
     actionBlockController.bindOnActionBlockCreatedHandler(() => {
       yesSir.hashHandlers.openPreviousPage();
     });
