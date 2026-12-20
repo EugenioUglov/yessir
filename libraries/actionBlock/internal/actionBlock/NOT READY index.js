@@ -5,6 +5,10 @@
         static async create({ projectAssetLoader, onSelect }) {
             projectAssetLoader.setBasePath({ path: FEATURE_BASE_PATH });
 
+            const { getSameItemsFromArrays, isValueExistsInArray } = await import(
+                'https://cdn.jsdelivr.net/npm/@eugeniouglov/array-utils/+esm'
+            );
+
             const modelPromise = projectAssetLoader.loadJavaScript({ path: "actionBlockModel.js" });
             const controllerPromise = projectAssetLoader.loadJavaScript({ path: "actionBlockController.js" });
             const viewPromise = projectAssetLoader.loadJavaScript({ path: "actionBlockView.js" });

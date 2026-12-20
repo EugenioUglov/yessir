@@ -24,6 +24,7 @@ class YesSir {
         "https://cdn.jsdelivr.net/npm/@eugeniouglov/string-manipulator/+esm"
       );
 
+
       const mapDataStructurModule = await import(
         "https://cdn.jsdelivr.net/npm/map-data-structure@1.0.0/+esm"
       );
@@ -188,6 +189,10 @@ let yesSir;
       loaderController.startLoading();
     });
 
+    actionBlockController.bindOnActionBlockCreatedHandler(() => {
+      yesSir.hashHandlers.openPreviousPage();
+    });
+
     actionBlockController.bindOnEndActionBlockOperationHandler(() => {
       buttonActivityView.enableAllButtons();
       loaderController.stopLoading();
@@ -211,9 +216,15 @@ let yesSir;
       yesSir.hashHandlers.openPageCreateActionBlock();
     });
 
-    actionBlockController.bindClickBtnShowSettingsToCreateNote(() => { yesSir.hashHandlers.openPageSettingsToCreateNote(); actionBlockController.setDefaultValuesForSettingsElementsActionBlock(); });
+    actionBlockController.bindClickBtnShowSettingsToCreateNote(() => { 
+      yesSir.hashHandlers.openPageSettingsToCreateNote(); 
+      actionBlockController.setDefaultValuesForSettingsElementsActionBlock(); 
+    });
 
-    actionBlockController.bindClickBtnShowSettingsToCreateLink(() => { yesSir.hashHandlers.openPageSettingsToCreateLink(); });
+    actionBlockController.bindClickBtnShowSettingsToCreateLink(() => { 
+      yesSir.hashHandlers.openPageSettingsToCreateLink(); 
+    });
+
 
     yesSir.noteController.closeHandler = function () {
       $('.inputFieldWithSuggestions').hide();

@@ -21,6 +21,7 @@ class ActionBlockModel {
         this.#actionBlockIdByTitle = new Map();
         this.#actionBlockIdsByTag = {};
         this.#actionBlockTitleById = {};
+        this.#getSameItemsFromArrays
     }
     
     #tagsNormalizer;
@@ -29,6 +30,8 @@ class ActionBlockModel {
     #actionBlockIdByTitle;
     #actionBlockIdsByTag = {};
     #actionBlockTitleById = {};
+    #getSameItemsFromArrays = null;
+    #isValueExistsInArray = null;
 
 
     getActionBlocks() {

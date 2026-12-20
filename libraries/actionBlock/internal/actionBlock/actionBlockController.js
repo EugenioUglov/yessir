@@ -56,6 +56,7 @@
     #onEndActionBlockOperationHandler;
     #onActionBlockShowedHandler;
     #onClickBtnDeleteActionBlockHandler;
+    #onActionBlockCreatedHandler;
 
     static async init({ settingsActionBlockTargetId }) {
       await import("https://cdn.jsdelivr.net/npm/project-asset-loader/dist/project-asset-loader.umd.js");
@@ -84,6 +85,14 @@
      */
     bindOnStartActionBlockOperationHandler(handler) {
       this.#onStartActionBlockOperationHandler = handler;
+    }
+
+    /**
+     * Optional method. Set custom handler that executes on start any Action-Block operation as create, update, delete etc.
+     * @param {Function} [handler]
+     */
+    bindOnActionBlockCreatedHandler(handler) {
+      this.#onActionBlockCreatedHandler = handler;
     }
 
     /**
@@ -139,16 +148,16 @@
       imageURL
     ) => {
       this.#onStartActionBlockOperationHandler?.();
-      this.createActionBlock(
-        title,
-        tagsPlusTitle,
-        action,
-        content,
-        imageURL,
-        (isActionBlockCreated) => {
+      this.createActionBlock({ 
+        title: title, 
+        tags: tagsPlusTitle, 
+        action: action, 
+        content: content, 
+        imageURL: imageURL, 
+        onEnd: (isActionBlockCreated) => {
           this.#onEndActionBlockOperationHandler?.(isActionBlockCreated);
         }
-      );
+      });
     };
 
     #onClickBtnCreateActionBlockWithAutomation = (
@@ -260,9 +269,7 @@
       $(cancelButton).on("click", () => {
         isCanceled = true;
         hideLoadingElmenets();
-        const isCreated = that.createActionBlock(title, tags, action, content, imageURL, onEnd);
-
-        // if (onEnd != undefined) onEnd();
+        that.createActionBlock({ title, tags, action, content, imageURL, onEnd });
       });
 
       document.body.appendChild(cancelButton);
@@ -331,15 +338,15 @@
           hideLoadingElmenets();
           let singularizedWordsObj = values[0];
 
-          let image_URL = values[1];
+          let imageURL = values[1];
           if (singularizedWordsObj.status === "success") {
             const singularizedWords = singularizedWordsObj.singularized_words;
             singularizedWords.forEach((singularizedWord) => {
               if (singularizedWord) tags += ", " + singularizedWord;
             });
           }
-
-          const isCreated = that.createActionBlock(title, tags, action, content, image_URL);
+          
+          that.createActionBlock({ title, tags, action, content, imageURL, onEnd });
 
           if (onEnd != undefined) onEnd();
         })
@@ -363,7 +370,7 @@
       tags,
       action,
       content,
-      image_URL,
+      imageURL,
       onEnd
     ) {
       const that = this;
@@ -375,8 +382,8 @@
 
         return false;
       }
-
-      const isCreated = that.createActionBlock(title, tags, action, content, image_URL, onEnd);
+      
+      that.createActionBlock({ title, tags, action, content, imageURL, onEnd });
 
       // !!!
       return;
@@ -517,9 +524,10 @@
 
 
     /**
-     * Ждет завершения всех асинхронных задач и вызывает финальный callback
-     * @param {Promise[]} tasks - массив выполняемых задач
-     * @param {Function} onEnd - функция обратного вызова
+     * Warning: This method is designed to handle multiple asynchronous tasks and ensure that the final callback is executed only after all tasks have completed, regardless of whether they succeeded or failed.
+     * 
+     * @param {Promise[]} tasks - Array of promises representing the tasks to be executed
+     * @param {Function} onEnd - Function that will be called when all tasks have completed. It receives a boolean indicating whether all tasks were successful
      */
     handleAutomationEnd(tasks, onEnd) {
       Promise.allSettled(tasks).then((results) => {
@@ -541,30 +549,31 @@
       });
     }
 
-    createActionBlock = (title, tags, action, content, image_URL, onEnd) => {
+    createActionBlock = ({ title, tags, action, content, imageURL, onEnd }) => {
       const actionBlock = {
         title: title,
         tags: tags,
         action: action,
         content: content,
-        imageURL: image_URL,
+        imageURL: imageURL,
       };
 
       const actionBlockCreationResult = this.#model.add({ actionBlockToAdd: actionBlock });
 
       if (actionBlockCreationResult.isSuccess === false) {
         if (onEnd != undefined) onEnd(false);
-        return false;
+        return actionBlockCreationResult;
       }
 
       this.#view.closeSettings();
       this.#view.clearAllSettingsFields();
-      yesSir.hashHandlers.openPreviousPage();
+      
+      this.#onActionBlockCreatedHandler?.(actionBlock);
 
       this.#onActionBlocksStorageUpdated();
       if (onEnd != undefined) onEnd(true);
 
-      return true;
+      return actionBlockCreationResult;
     };
 
     getActionBlockByTitle(title) {
