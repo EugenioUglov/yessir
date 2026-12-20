@@ -1,4 +1,8 @@
 class ActionBlockNoteCommands {
+    constructor(inputFieldWithSuggestions) {
+        this.#inputFieldWithSuggestions = inputFieldWithSuggestions;
+    }
+
     #viewElement = {
         inputFieldWithSuggestions: $('.inputFieldWithSuggestions'),
         contentExecutedFromActionBlock: $("#content_executed_from_actionBlock"),
@@ -67,11 +71,6 @@ class ActionBlockNoteCommands {
     };
 
     #inputFieldWithSuggestions;
-
-
-    constructor(inputFieldWithSuggestions) {
-        this.#inputFieldWithSuggestions = inputFieldWithSuggestions;
-    }
 
     getCurrentCommandObjects() {
         const commandObjects = [];

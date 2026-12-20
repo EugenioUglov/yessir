@@ -452,27 +452,8 @@ class ActionBlockView {
       tagsPlusTitle += title;
       // .End tags.
 
-      // Get action.
-      //let selected_action = actionBlock_settings_container.find('.dropdown_select_action').find(':selected')[0];
-      //let action_user_choose = selected_action.value;
-
-      // infoBlockModel.action_for_new_actionBlock = $('.dropdown_select_action').find(':selected')[0].value;
-
-      // if (infoBlockModel.action_for_new_actionBlock === undefined || infoBlockModel.action_for_new_actionBlock === null) {
-      //     infoBlockModel.action_for_new_actionBlock = $('.dropdown_select_action').find(':selected')[0].value;
-
-      //     if (infoBlockModel.action_for_new_actionBlock === undefined || infoBlockModel.action_for_new_actionBlock === null) {
-      //         alert('Impossible to create command.\nProbably dropdown menu for action has been broken.');
-      //     }
-
-      //     return false;
-      // }
-
       if (content === "") {
-        // infoBlockModel.action_for_new_actionBlock = action_name.showInfo;
         content = title;
-        // alert('Impossible to create command. content field for action is empty');
-        // return false;
       }
 
       const inputFieldImageUrlContainer =
@@ -530,34 +511,15 @@ class ActionBlockView {
       tagsPlusTitle += title;
       // .End tags.
 
-      // Get action.
-      //let selected_action = actionBlock_settings_container.find('.dropdown_select_action').find(':selected')[0];
-      //let action_user_choose = selected_action.value;
-
-      // infoBlockModel.action_for_new_actionBlock = $('.dropdown_select_action').find(':selected')[0].value;
-
-      // if (infoBlockModel.action_for_new_actionBlock === undefined || infoBlockModel.action_for_new_actionBlock === null) {
-      //     infoBlockModel.action_for_new_actionBlock = $('.dropdown_select_action').find(':selected')[0].value;
-
-      //     if (infoBlockModel.action_for_new_actionBlock === undefined || infoBlockModel.action_for_new_actionBlock === null) {
-      //         alert('Impossible to create command.\nProbably dropdown menu for action has been broken.');
-      //     }
-
-      //     return false;
-      // }
-
       if (content === "") {
-        // infoBlockModel.action_for_new_actionBlock = action_name.showInfo;
         content = title;
-        // alert('Impossible to create command. content field for action is empty');
-        // return false;
       }
 
-      const input_field_image_URL_container =
+      const inputFieldImageURLContainer =
         settingsActionBlockContainer.find(".input_field_image_URL");
-      const image_URL = input_field_image_URL_container.val();
+      const imageURL = inputFieldImageURLContainer.val();
 
-      handler(title, tagsPlusTitle, this.getUserAction(), content, image_URL);
+      handler(title, tagsPlusTitle, this.getUserAction(), content, imageURL);
     });
   }
 
@@ -580,10 +542,10 @@ class ActionBlockView {
   bindClickBtnSaveEditedActionBlock(handler) {
     $(".btn_update_actionBlock").on("click", () => {
       // Get new title value.
-      const input_field_title = $("#actionBlock_settings_container").find(
+      const inputFieldTitle = $("#actionBlock_settings_container").find(
         ".input_field_title"
       );
-      let title = input_field_title.val();
+      let title = inputFieldTitle.val();
 
       if (!title) {
         alert("ERROR! Empty field for title");
@@ -591,12 +553,11 @@ class ActionBlockView {
       }
 
       // Get tags values
-      const input_field_tags = $("#actionBlock_settings_container").find(
+      const inputFieldTags = $("#actionBlock_settings_container").find(
         ".input_field_tags"
       )[0];
-      const tags_from_input_field = input_field_tags.value;
-      let tags = tags_from_input_field;
-
+      const tagsFromInputField = inputFieldTags.value;
+      let tags = tagsFromInputField;
       /*
       // Change all new lines to symbol ","
       let tags_without_new_line = tags_with_title.replaceAll('\n', ',');
@@ -714,7 +675,6 @@ class ActionBlockView {
     inputFieldTags.value = "";
 
     settingsActionBlockContainer.find(".input_field_image_URL").val("");
-    // INPUT_FIELD_IMAGE_URL_CONTAINER.val('');
   }
 
   closeSettings() {
