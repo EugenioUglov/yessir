@@ -84,7 +84,7 @@
      * Optional method. Set custom handler to cancel Action-Block settings.
      * @param {Function} [handler]
      */
-    bindOnClickBtnCancelSettings(handler) {
+    bindOnClickBtnCancelSettingsHandler(handler) {
       this.#onClickBtnCancelSettingsHandler = handler;
     }
 
