@@ -533,7 +533,7 @@
 
 
     /**
-     * Warning: This method is designed to handle multiple asynchronous tasks and ensure that the final callback is executed only after all tasks have completed, regardless of whether they succeeded or failed.
+     * This method is designed to handle multiple asynchronous tasks and ensure that the final callback is executed only after all tasks have completed, regardless of whether they succeeded or failed.
      * 
      * @param {Promise[]} tasks - Array of promises representing the tasks to be executed
      * @param {Function} onEnd - Function that will be called when all tasks have completed. It receives a boolean indicating whether all tasks were successful
@@ -541,19 +541,19 @@
     handleAutomationEnd(tasks, onEnd) {
       Promise.allSettled(tasks).then((results) => {
         const statusBar = document.getElementById('status-bar');
-        console.log("Вся автоматизация завершена", results);
+        console.log("All automation completed", results);
         
         this.#onEndActionBlockOperationHandler?.();
         if (typeof hideLoadingElements === 'function') {
             hideLoadingElements(); 
         }
 
-        // Вызываем onEnd, если он был передан
+        // Call onEnd with true if all tasks were successful
         if (onEnd) {
             onEnd(true);
         }
-
-        // Скрываем плашку, когда всё готово
+        
+        // Hide the status bar after all tasks are completed
         statusBar.classList.replace('status-bar-visible', 'status-bar-hidden');
       });
     }
@@ -1266,8 +1266,6 @@
           */
     }
 
-
-
     showSettingsToCreateActionBlock = (actionName) => {
       this.#lastScrollPositionWithActionBlocks =
         this.scrollController.getScrollXY()[1];
@@ -1278,8 +1276,6 @@
     };
 
     openActionBlockSettingsById = (id) => {
-      const that = this;
-
       const actionBlock = this.#model.getActionBlockById(id);
       yesSir.hashHandlers.openSettingsActionBlockPage(id);
       this.#model.actionBlockTitleBeforeUpdate = actionBlock.title;
@@ -1295,8 +1291,6 @@
     };
 
     openActionBlockSettings = (title) => {
-      const that = this;
-
       const actionBlock = this.#model.getActionBlockByTitle(title);
       yesSir.hashHandlers.openSettingsActionBlockPage(actionBlock.id);
       this.#model.actionBlockTitleBeforeUpdate = title;
@@ -1325,7 +1319,6 @@
       this.#lastScrollPositionWithActionBlocks =
         this.scrollController.getScrollXY()[1];
 
-
       yesSir.hashHandlers.setHashSettingsActionBlock({ isExecutehash: false, actionBlockId });
     };
 
@@ -1339,9 +1332,7 @@
         actionBlock.action === this.#model.getActionNameEnum().openURL ||
         actionBlock.action === this.#model.getActionNameEnum().openUrl
       ) {
-
         const url = this.#urlValidator.getValidUrl(actionBlock.content);
-
         
         let newTab = window.open(url, "_blank");
 
@@ -1357,15 +1348,6 @@
       if (this.#model.isMenuCreateTypeActionBlockOpen)
         this.switchStateMenuTypeActionBlocksToCreate();
     };
-    
-    #showSettingsToCreateActionBlock() {
-      const that = this;
-
-      const viewElementsToShow = this.#view.showSettingsToCreateActionBlock();
-      viewElementsToShow.forEach((element) => {
-        // yesSir.hashObserver.showElement(element);
-      });
-    }
   }
 
     window.ActionBlockController = ActionBlockController;

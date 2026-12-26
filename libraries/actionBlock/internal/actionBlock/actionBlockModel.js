@@ -470,9 +470,9 @@ class ActionBlockModel {
     }
 
     setActionBlocks(actionBlocksMapNew) {
-        this.#actionBlockIdByTitle.clear();
         this.#actionBlockById.clear();
-
+        this.#actionBlockIdByTitle.clear();
+        
         if ( ! actionBlocksMapNew) { 
             actionBlocksMapNew = new Map();
         }
@@ -965,73 +965,8 @@ class ActionBlockModel {
 
     #onUpdateVariableWithActionBlocks() {
         this.saveAsync(this.getActionBlocks());
-        //this.#updateTagsIndexes();
         this.#updateTagsIndexesForMap();
         // this.#updateTitleIndexes();
-    }
-
-    #updateTagsIndexes() {
-        const that = this;
-
-        const indexesActionBlocksByTag = createIndexes();
-        const key = 'indexes_actionBlocks_by_tag';
-    
-        localStorage[key] = JSON.stringify(indexesActionBlocksByTag);
-    
-        // console.log('Update indexes', indexes_actionBlocks_by_tag);
-    
-        return true;
-    
-        // Example: indexes_actionBlocks_by_tag['hello'] = [1, 2];
-        function createIndexes(actionBlocks) {
-            if ( ! actionBlocks) actionBlocks = that.getActionBlocks();
-    
-            let indexesActionBlocksByTag = {};
-    
-    
-            // For all actionBlocks.
-            for (const indexActionBlockToPaste in actionBlocks) {
-                let actionBlock = actionBlocks[indexActionBlockToPaste];
-                let tags = actionBlock.tags;
-    
-                // For all tags.
-                for (const indexTag in tags) {
-                    let tag = tags[indexTag];
-                    
-                    tag = tag.toLowerCase();
-    
-                    if ( ! tag) continue;
-    
-                    // WHILE first symbol in tag is empty THEN delete empty.
-                    while (tag[0] === ' ') tag = tag.replace(tag[0], '');
-    
-                    // Separated words of tag.
-                    let tagWords = that.#textManager.splitText(tag, ' ');
-                    
-                    // For each word in tag.
-                    for (const indexWordTag in tagWords) {
-                        let tagWord = tagWords[indexWordTag];
-                    
-                        if ( ! indexesActionBlocksByTag[tagWord]) {
-                            indexesActionBlocksByTag[tagWord] = [];
-                        }
-                        
-                        // Indexes for link to actionBlock.
-                        let indexesArr = Object.values(indexesActionBlocksByTag[tagWord]);
-                        
-                        // Each index must be different in indexes array.
-                        let isIndexExistInIndexesArr = yesSir.arrayManager.isValueExistsInArray(indexesArr, indexActionBlockToPaste);
-
-                        if (isIndexExistInIndexesArr) continue;
-
-                        indexesActionBlocksByTag[tagWord].push(indexActionBlockToPaste);
-                    }
-                }
-            }
-    
-            return indexesActionBlocksByTag;
-        }
-    
     }
 
     #updateTagsIndexesForMap() {
@@ -1043,7 +978,9 @@ class ActionBlockModel {
         this.#actionBlockIdsByTag = actionBlockIdsByTag;
     
     
-        // Example: indexes_actionBlocks_by_tag['hello'] = [1, 2];
+        /**
+         * Example: indexes_actionBlocks_by_tag['hello'] = [1, 2]; 
+         * */ 
         function createIndexes() {
             const actionBlocksMap = that.getActionBlocks();
             let idsOfActionBlocksByTagWord = {};
