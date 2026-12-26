@@ -469,6 +469,24 @@ class ActionBlockModel {
           .replace(/\s+/g, ' ');           // Replaces multiple consecutive spaces with a single space
     }
 
+    /**
+     * Replaces the current action‑blocks store with the provided map.
+     *
+     * @param {Map<number, Object>|null|undefined} [actionBlocksMapNew] -
+     *   Map whose entries are action‑block objects. Each object should have at least
+     *   an `id` (string) and a `title` (string). If `null`, `undefined`, or not supplied,
+     *   an empty map is used.
+     * @returns {Map<number, Object>} The internal `#actionBlockById` map after the
+     *   replacement, keyed by each action‑block's `id`.
+     *
+     * @example
+     * // Load action blocks from local storage and set them:
+     * const stored = JSON.parse(localStorage.getItem('actionBlocks') || '{}');
+     * model.setActionBlocks(new Map(Object.entries(stored)));
+     *
+     * // Clear all action blocks:
+     * model.setActionBlocks(); // equivalent to model.setActionBlocks(undefined)
+     */
     setActionBlocks(actionBlocksMapNew) {
         this.#actionBlockById.clear();
         this.#actionBlockIdByTitle.clear();
@@ -878,7 +896,7 @@ class ActionBlockModel {
     
         if ( ! actionBlockCreationResult.isSuccess) {
             result.isSuccess = false;
-            result.message = 'ERROR! Action-Bclok hasn\'t been created.\n' + actionBlockCreationResult.message;
+            result.message = 'ERROR! Action-Block hasn\'t been created.\n' + actionBlockCreationResult.message;
 
             return result;
         }
@@ -921,7 +939,6 @@ class ActionBlockModel {
      * @returns {boolean} - Returns true if successfully deleted, false otherwise.
      */
     deleteActionBlockById(id) {
-        console.log('Deleting Action-Block with ID:', id);
         const actionBlock = this.getActionBlockById(id);
 
         if (!actionBlock) {
@@ -947,20 +964,6 @@ class ActionBlockModel {
         this.#actionBlockById = new Map();
 
         this.#onUpdateVariableWithActionBlocks();
-    }
-
-    #addActionBlockTitleById(title) {
-        const lastKey = Object.keys(this.#actionBlockTitleById).pop();
-    
-        if (lastKey === undefined) {
-            lastKey = 0;
-        }
-        
-        const newActionBlockId = Number(lastKey) + 1;
-    
-        this.#actionBlockTitleById[newActionBlockId] = title;
-
-        return newActionBlockId;
     }
 
     #onUpdateVariableWithActionBlocks() {
@@ -991,10 +994,9 @@ class ActionBlockModel {
                 const actionBlockId = actionBlock.id; // Используем ID заметки/блока
                 const tags = actionBlock.tags;
 
-
-
                 tags.forEach((tag, tagIndex) => {
                     let tagLower = tag.toLowerCase().trim();
+
                     if (!tagLower) return;
 
                     // Separate words of tag
@@ -1019,136 +1021,11 @@ class ActionBlockModel {
                         });
                     });
                 });
-
-
-
-                // For all tags.
-                // for (const tag of tags) {
-                //     let tagLowerCase = tag.toLowerCase();
-
-                //     if ( ! tagLowerCase) continue;
-
-                //     // WHILE first symbol in tag_lower_case is empty THEN delete empty.
-                //     while (tagLowerCase[0] === ' ') tagLowerCase = tagLowerCase.replace(tagLowerCase[0], '');
-
-                //     // Separated words of tag_lower_case.
-                //     let tagWords = that.#textManager.splitText(tagLowerCase, ' ');
-
-                //     // For each word in tag_lower_case.
-                //     for (const tagWord of tagWords) {
-                //         if ( ! indexesActionBlocksByTag[tagWord]) {
-                //             indexesActionBlocksByTag[tagWord] = [];
-                //         }
-                        
-                //         // Indexes for link to actionBlock.
-                //         let indexes_arr = Object.values(indexesActionBlocksByTag[tagWord]);
-                        
-                //         // Each index must be different in indexes array.
-                //         let isIndexExistInIndexesArr = yesSir.arrayManager.isValueExistsInArray(indexes_arr, indexActionBlock);
-
-                //         if (isIndexExistInIndexesArr) continue;
-
-                //         indexesActionBlocksByTag[tagWord].push(indexActionBlock);
-                //     }
-                // }
-
-
-
             });
 
             return idsOfActionBlocksByTagWord;
         }
     }
-
-    // #updateTitleIndexes() {
-    //     const that = this;
-    //     this.#index_actionBlock_by_title = createIndexes();
-    //     const key = 'index_actionBlock_by_title';
-    
-    //     localStorage[key] = JSON.stringify(this.#index_actionBlock_by_title);
-    
-    //     console.log('Update indexes', this.#index_actionBlock_by_title);
-    
-    //     return this.#index_actionBlock_by_title;
-    
-    //     // Example: index_actionBlock_by_title['my targets'] = 0;
-    //     function createIndexes(actionBlocks) {
-    //         if ( ! actionBlocks) actionBlocks = that.getActionBlocks();
-    
-    //         let index_actionBlock_by_title = {};
-    
-    
-    //         // For all actionBlocks.
-    //         for (const i_actionBlock in actionBlocks) {
-    //             const actionBlock = actionBlocks[i_actionBlock];
-    //             const title = actionBlock.title.toLowerCase();
-    
-    //             index_actionBlock_by_title[title] = i_actionBlock;
-    //         }
-    
-    //         return index_actionBlock_by_title;
-    //     }
-    // }
-
-    // #getNormalizedTags(tags) {
-    //     if (Array.isArray(tags)) {
-    //         tags = tags.toString();
-    //     }
-
-    //     let normalizedTags;
-    
-    //     // Change all new lines to symbol ',".
-    //     const tags_without_new_line = tags.replaceAll('\n', ',');
-    //     //tags_lower_case = tags_without_new_line.toLowerCase();
-    
-    //     let tags_array = this.#textManager.getArrayByText(tags_without_new_line);
-        
-    //     // Delete empty symbols from sides in text.
-    //     for (const i_tag in tags_array) {
-    //         tags_array[i_tag] = tags_array[i_tag].trim();
-    //     }
-    
-    //     // Delete same tags.
-    //     const tags_set = new Set(tags_array);
-    
-    //     // Convertation from Set to Array.
-    //     normalizedTags = Array.from(tags_set);
-    
-    //     return normalizedTags;
-    // }
-
-    // #getAdditionalTags(tags) {
-    //     console.log('tags', tags);
-    //      if (Array.isArray(tags) === false) {
-    //         tags = this.#textManager.getArrayByText(tags);
-    //     }
-
-    //     const additionalTags = [];
-
-    //     for (const tag of tags) {
-    //         let additionalTag = '';
-
-    //         const tagWithoutSpecialCharacters = this.#textManager.getTextWithoutSpecialCharactes(tag);
-
-    //         if (tag != tagWithoutSpecialCharacters) {
-    //             additionalTag = tagWithoutSpecialCharacters;
-    //         }
-
-    //         if (tagWithoutSpecialCharacters === tagWithoutSpecialCharacters.toUpperCase() == false && tagWithoutSpecialCharacters === tagWithoutSpecialCharacters.toLowerCase() === false) {
-    //             const tagWithSeparatedWords = this.#textManager.getSeparatedWordsByCamelCaseString(tagWithoutSpecialCharacters);
-
-    //             additionalTag = tagWithSeparatedWords;
-    //         }
-
-    //         if (additionalTag) {
-    //             additionalTags.push(additionalTag);
-    //         }
-    //     }
-
-    //     console.log('additionalTags', additionalTags);
-
-    //     return additionalTags;
-    // }
 
     // Get priority of object from DB. How many times words from user phrase are in the tags of objet DB.
     // Priority = 0 means that user words not exist in tags of object.
