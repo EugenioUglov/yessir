@@ -563,6 +563,7 @@ class ActionBlockModel {
         actionBlockToAdd.title = getNormalizedTitle(title);
 
         const titleValidationInfo = getTitleValidationInfo(actionBlockToAdd.title); 
+
         if (titleValidationInfo.isValid === false) {
             return {
                 actionBlock: actionBlockToAdd, 
@@ -628,6 +629,35 @@ class ActionBlockModel {
             };
         }
 
+        /**
+         * Expands a tag list by adding related synonyms and child tags based on configured groups.
+         *
+         * This function processes the provided tags and enhances them by:
+         * 1. Adding synonyms from predefined synonym groups when a match is found
+         * 2. Adding child tags from predefined children groups when a tag matches a parent
+         *
+         * The function modifies the input `tags` array in-place and also returns it for convenience.
+         *
+         * @param {Object} params - The parameters object containing:
+         *   @param {Array<string>} params.tags - The original tags array to be expanded.
+         *   @param {Array<Array<string>>} params.synonymGroups - Groups of synonyms, where each group is an array of synonym tags.
+         *     If any synonym in a group matches an existing tag, all synonyms in that group are added.
+         *   @param {Array<Object>} params.childrenGroups - Groups of child tags, where each object has:
+         *     - `parent`: The parent tag(s) that trigger the addition of children
+         *     - `children`: An array of child tag names to add when a parent is matched
+         *     Both `parent` and child tags can be comma/space-separated strings.
+         * @returns {Array<string>} The expanded tags array with synonyms and children added.
+         *
+         * @example
+         * // Example usage within the ActionBlockModel.add() method:
+         * const synonymGroups = JSON.parse(localStorage.getItem('synonymTags')) || []; // [[s1, s2], [s3, s4]]
+         * const childrenGroups = JSON.parse(localStorage.getItem('childrenTags')) || []; // [{parent, children: []}]
+         * actionBlockToAdd.tags = getTagsWithSynonymsAndChildrens({
+         *     tags: actionBlockToAdd.tags,
+         *     synonymGroups,
+         *     childrenGroups
+         * });
+         */
         function getTagsWithSynonymsAndChildrens({ tags, synonymGroups, childrenGroups }) {
             // Helper function for normalizing and splitting a string by commas and spaces
             function parseTagString(str) {
