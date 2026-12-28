@@ -558,16 +558,17 @@
       });
     }
 
-    createActionBlock = ({ title, tags, action, content, imageURL, onEnd }) => {
-      const actionBlock = {
-        title: title,
-        tags: tags,
-        action: action,
-        content: content,
-        imageURL: imageURL,
-      };
+    createActionBlock = ({ title, tags, action, content, imageURL, onEnd, synonymGroups = [], childrenGroups = [] }) => {
 
-      const actionBlockCreationResult = this.#model.add({ actionBlockToAdd: actionBlock });
+      const actionBlockCreationResult = this.#model.add({
+        title,
+        tags,
+        action,
+        content,
+        imageURL,
+        synonymGroups,
+        childrenGroups
+      });
 
       if (actionBlockCreationResult.isSuccess === false) {
         if (onEnd != undefined) onEnd(false);
@@ -577,7 +578,7 @@
       this.#view.closeSettings();
       this.#view.clearAllSettingsFields();
       
-      this.#onActionBlockCreatedHandler?.(actionBlock);
+      this.#onActionBlockCreatedHandler?.(actionBlockCreationResult.actionBlock);
 
       this.#onActionBlocksStorageUpdated();
       if (onEnd != undefined) onEnd(true);

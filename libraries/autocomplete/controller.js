@@ -16,7 +16,7 @@ class AutocompleteController {
       { inputFieldsForAutocomplete }
     ) {
       for (const inputField of inputFieldsForAutocomplete) {
-        that.applyAutocompleteItems({ inputField, items, callbackSelect: this.#onSelect });
+        that.applyAutocompleteItems({ inputField, items, callbackSelect: that.#onSelect });
       }
     }
   }

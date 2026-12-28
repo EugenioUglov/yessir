@@ -37,13 +37,13 @@ class AutocompleteModel {
             minLength: 0,
             source: function(request, response) {
                 request.term = that.textManager.getLastWord(request.term);
-                let tags_for_autocomplete = $.ui.autocomplete.filter(items, extractLast(request.term));
-                const i_first_tag = 0;
-                const i_last_tag = 10;
-                tags_for_autocomplete = tags_for_autocomplete.splice(i_first_tag, i_last_tag);
+                let tagsForAutocomplete = $.ui.autocomplete.filter(items, extractLast(request.term));
+                const indexFirstTag = 0;
+                const indexLastTag = 10;
+                tagsForAutocomplete = tagsForAutocomplete.splice(indexFirstTag, indexLastTag);
 
                 // delegate back to autocomplete, but extract the last term.
-                response(tags_for_autocomplete);
+                response(tagsForAutocomplete);
             },
             focus: function() {
                 // prevent value inserted on focus.
@@ -51,23 +51,23 @@ class AutocompleteModel {
             },
             select: function(event, ui) {
                 // console.log('select', event);
-                let text_from_input_field = this.value;
+                let textFromInputField = this.value;
 
-                text_from_input_field.trim();
+                textFromInputField.trim();
 
-                const last_index_space = text_from_input_field.lastIndexOf(' ');
-                let last_index_symbol_separator = last_index_space;
-                const text_from_last_index_space = text_from_input_field.substring(last_index_space + 1, text_from_input_field.length);
-                const last_index_comma = text_from_last_index_space.lastIndexOf(',');
+                const lastIndexSpace = textFromInputField.lastIndexOf(' ');
+                let lastIndexSymbolSeparator = lastIndexSpace;
+                const textFromLastIndexSpace = textFromInputField.substring(lastIndexSpace + 1, textFromInputField.length);
+                const lastIndexComma = textFromLastIndexSpace.lastIndexOf(',');
 
-                if (last_index_comma >= 0) {
-                    last_index_symbol_separator = text_from_input_field.lastIndexOf(',');
+                if (lastIndexComma >= 0) {
+                    lastIndexSymbolSeparator = textFromInputField.lastIndexOf(',');
                 }
 
-                const text_from_input_field_wihout_last_word = text_from_input_field.substring(0, last_index_symbol_separator + 1);
+                const textFromInputFieldWihoutLastWord = textFromInputField.substring(0, lastIndexSymbolSeparator + 1);
 
-                const selected_item_autocomplete = ui.item.value;
-                this.value = text_from_input_field_wihout_last_word + selected_item_autocomplete;
+                const selectedItemAutocomplete = ui.item.value;
+                this.value = textFromInputFieldWihoutLastWord + selectedItemAutocomplete;
 
                 callbackSelect();
 

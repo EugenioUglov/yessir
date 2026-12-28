@@ -544,20 +544,18 @@ class ActionBlockModel {
      * @param {Object} actionBlockToAdd - The action block object to add.
      * return added ActionBlock object or false if title is not valid or already exists.
     */
-    add({ actionBlockToAdd : {
+    add({
             title,
             tags,
             action,
             content,
-            imageURL
-        }
+            imageURL,
+            synonymGroups = [],
+            childrenGroups = []
       }) {
         const that = this;
 
         const actionBlockToAdd = {};
-        
-        const synonymGroups = JSON.parse(localStorage.getItem('synonymTags')) || []; // [[s1, s2], [s3, s4]]
-        const childrenGroups = JSON.parse(localStorage.getItem('childrenTags')) || []; // [{parent, children: []}]  
         
         actionBlockToAdd.id = IdGenerator.getCryptoUniqueIdForMap(this.#actionBlockById);
         actionBlockToAdd.title = getNormalizedTitle(title);
@@ -578,7 +576,6 @@ class ActionBlockModel {
 
         actionBlockToAdd.tags = this.#tagsNormalizer.getHandledTags(tags);
 
-        actionBlockToAdd.tags = getTagsWithSynonymsAndChildrens({ tags: actionBlockToAdd.tags, synonymGroups, childrenGroups });
 
         this.#actionBlockIdByTitle.set(actionBlockToAdd.title.toUpperCase(), actionBlockToAdd.id);
         this.#actionBlockById.set(actionBlockToAdd.id, actionBlockToAdd);
@@ -627,106 +624,6 @@ class ActionBlockModel {
                 isValid: true,
                 message: ''
             };
-        }
-
-        /**
-         * Expands a tag list by adding related synonyms and child tags based on configured groups.
-         *
-         * This function processes the provided tags and enhances them by:
-         * 1. Adding synonyms from predefined synonym groups when a match is found
-         * 2. Adding child tags from predefined children groups when a tag matches a parent
-         *
-         * The function modifies the input `tags` array in-place and also returns it for convenience.
-         *
-         * @param {Object} params - The parameters object containing:
-         *   @param {Array<string>} params.tags - The original tags array to be expanded.
-         *   @param {Array<Array<string>>} params.synonymGroups - Groups of synonyms, where each group is an array of synonym tags.
-         *     If any synonym in a group matches an existing tag, all synonyms in that group are added.
-         *   @param {Array<Object>} params.childrenGroups - Groups of child tags, where each object has:
-         *     - `parent`: The parent tag(s) that trigger the addition of children
-         *     - `children`: An array of child tag names to add when a parent is matched
-         *     Both `parent` and child tags can be comma/space-separated strings.
-         * @returns {Array<string>} The expanded tags array with synonyms and children added.
-         *
-         * @example
-         * // Example usage within the ActionBlockModel.add() method:
-         * const synonymGroups = JSON.parse(localStorage.getItem('synonymTags')) || []; // [[s1, s2], [s3, s4]]
-         * const childrenGroups = JSON.parse(localStorage.getItem('childrenTags')) || []; // [{parent, children: []}]
-         * actionBlockToAdd.tags = getTagsWithSynonymsAndChildrens({
-         *     tags: actionBlockToAdd.tags,
-         *     synonymGroups,
-         *     childrenGroups
-         * });
-         */
-        function getTagsWithSynonymsAndChildrens({ tags, synonymGroups, childrenGroups }) {
-            // Helper function for normalizing and splitting a string by commas and spaces
-            function parseTagString(str) {
-                if (!str) return [];
-                return str.split(/[,]+/) // First, split by commas
-                    .flatMap(part => part.split(/\s+/)) // Then, split by spaces
-                    .map(t => t.trim().toLowerCase())
-                    .filter(t => t !== '');
-            }
-
-            // Create an expanded set of all unique tokens/tags from tags
-            let flatHandledTags = [];
-            tags.forEach(t => {
-                flatHandledTags.push(...parseTagString(t));
-                if (!flatHandledTags.includes(t.toLowerCase())) {
-                    flatHandledTags.push(t.toLowerCase());
-                }
-            });
-
-            // 1. Expand tags with synonyms
-            synonymGroups.forEach(group => {
-                const groupNormalized = group.map(s => s.toLowerCase());
-                const hasMatch = groupNormalized.some(synonym => 
-                    flatHandledTags.includes(synonym)
-                );
-                
-                if (hasMatch) {
-                    group.forEach(synonym => {
-                        if (!tags.includes(synonym)) {
-                            tags.push(synonym);
-                        }
-                    });
-                }
-            });
-
-            // Update the flat list after adding synonyms
-            flatHandledTags = [];
-            tags.forEach(t => {
-                flatHandledTags.push(...parseTagString(t));
-                if (!flatHandledTags.includes(t.toLowerCase())) {
-                    flatHandledTags.push(t.toLowerCase());
-                }
-            });
-
-            // 2. Check matching with child groups
-            const tagsToProcess = [...tags];
-            
-            tagsToProcess.forEach(tag => {
-                const foundChildGroup = childrenGroups.find(cGroup => {
-                    // Split the parent group's tags by commas and spaces
-                    const parentsList = parseTagString(cGroup.parent);
-                    
-                    // Also split the currently processed tag in case there are multiple words separated by spaces
-                    const currentTagParts = parseTagString(tag);
-
-                    // Check if there is an intersection in at least one word/tag
-                    return currentTagParts.some(part => parentsList.includes(part));
-                });
-
-                if (foundChildGroup) {
-                    foundChildGroup.children.forEach(child => {
-                        if (!tags.includes(child)) {
-                            tags.push(child);
-                        }
-                    });
-                }
-            });
-
-            return tags;
         }
     
         return { 
@@ -829,7 +726,7 @@ class ActionBlockModel {
         return true;
     }
 
-    updateActionBlock(newTitle, tags, action, content, image_URL) {
+    updateActionBlock(newTitle, tags, action, content, imageURL) {
         const originalTitle = this.actionBlockTitleBeforeUpdate;
 
         // Check new title validation.
@@ -854,16 +751,16 @@ class ActionBlockModel {
             return false;
         }
         
-        const action_block =
+        const actionBlock =
         {
             title: newTitle,
             tags: tags,
             action: action,
             content: content,
-            imageURL: image_URL
+            imageURL: imageURL
         };
 
-        const actionBlockCreationResult = this.add({ actionBlockToAdd: action_block });
+        const actionBlockCreationResult = this.add({ actionBlockToAdd: actionBlock });
     
         if ( ! actionBlockCreationResult.isSuccess) {
             alert('ERROR! Action-Bclok hasn\'t been created.');
@@ -886,7 +783,7 @@ class ActionBlockModel {
     }
 
     
-    updateActionBlockByTitle(oldTitle, title, tags, action, content, image_URL) {
+    updateActionBlockByTitle(oldTitle, title, tags, action, content, imageURL) {
         const result = { isSuccess: true, message: '' };
 
         // Check new title validation
@@ -919,7 +816,7 @@ class ActionBlockModel {
             tags: tags,
             action: action,
             content: content,
-            imageURL: image_URL
+            imageURL: imageURL
         };
 
         const actionBlockCreationResult = this.add({ actionBlockToAdd: actionBlock });
