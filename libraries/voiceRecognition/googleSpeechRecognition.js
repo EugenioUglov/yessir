@@ -54,7 +54,7 @@ class GoogleSpeechRecognition {
 
     startRecognizing = (option = {
         language: undefined,
-        seconds_to_stop_recognizing_on_no_speech: undefined,
+        secondsToStopRecognizingOnNoSpeech: undefined,
         callbackStart: undefined,
         callbackInterimTranscript: undefined, 
         callbackFinalTranscript: undefined,
@@ -74,14 +74,14 @@ class GoogleSpeechRecognition {
         const callbackFullTranscript = option.callbackFullTranscript;
         const callbackEnd = option.callbackEnd;
         const callbackError = option.callbackError;
-        const recognition_language = option.language != undefined ? option.language : 'en-US';
-        let seconds_to_stop_recognizing_on_no_speech = option.seconds_to_stop_recognizing_on_no_speech != undefined ? option.seconds_to_stop_recognizing_on_no_speech : 0;
+        const recognitionLanguage = option.language != undefined ? option.language : 'en-US';
+        let secondsToStopRecognizingOnNoSpeech = option.secondsToStopRecognizingOnNoSpeech != undefined ? option.secondsToStopRecognizingOnNoSpeech : 0;
 
-        let is_final_result = false;
+        let isFinalResult = false;
         let timerToStopSpeechRecognition;
-        let full_transcript = "";
+        let fullTranscript = "";
         
-        this.#speechRecognition.lang = recognition_language;
+        this.#speechRecognition.lang = recognitionLanguage;
         this.#speechRecognition.start();
         this.#isRecognizing = true;
         this.#speechRecognition.continuous = false;
@@ -93,30 +93,30 @@ class GoogleSpeechRecognition {
         // Используем колбек для обработки результатов
         this.#speechRecognition.onresult = function (event) {
             let result = event.results[event.resultIndex];
-            let interim_transcript;
+            let interimTranscript;
 
             if (result.isFinal) {
-                is_final_result = true;
-                const final_transcript = result[0].transcript;
-                full_transcript += final_transcript + " ";
+                isFinalResult = true;
+                const finalTranscript = result[0].transcript;
+                fullTranscript += finalTranscript + " ";
                 
-                if (callbackFinalTranscript) callbackFinalTranscript(final_transcript);
-                seconds_to_stop_recognizing_on_no_speech = option.seconds_to_stop_recognizing_on_no_speech;
-                setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+                if (callbackFinalTranscript) callbackFinalTranscript(finalTranscript);
+                secondsToStopRecognizingOnNoSpeech = option.secondsToStopRecognizingOnNoSpeech;
+                setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
 
             }
             else {
-                interim_transcript = result[0].transcript;
-                if (callbackInterimTranscript) callbackInterimTranscript(interim_transcript);
-                seconds_to_stop_recognizing_on_no_speech = option.seconds_to_stop_recognizing_on_no_speech;
-                setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+                interimTranscript = result[0].transcript;
+                if (callbackInterimTranscript) callbackInterimTranscript(interimTranscript);
+                secondsToStopRecognizingOnNoSpeech = option.secondsToStopRecognizingOnNoSpeech;
+                setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
             }
-            yesSir.modalBoxController.show({bodyText: interim_transcript, footerText: full_transcript, headerText: 'Speech assisstent'});
+            yesSir.modalBoxController.show({bodyText: interimTranscript, footerText: fullTranscript, headerText: 'Speech assisstent'});
         }
 
         this.#speechRecognition.onend = function() {
             console.log("onend");
-            if (is_final_result === false && that.#isRecognizing) { 
+            if (isFinalResult === false && that.#isRecognizing) { 
                 that.startRecognizing(option);
             }
             else {
@@ -135,7 +135,7 @@ class GoogleSpeechRecognition {
             if (timerToStopSpeechRecognition) clearInterval(timerToStopSpeechRecognition);
             timerToStopSpeechRecognition = setTimeout(
                 () => {
-                    if (callbackFullTranscript) callbackFullTranscript(full_transcript); 
+                    if (callbackFullTranscript) callbackFullTranscript(fullTranscript); 
                     that.stopRecognizing();
                 },
                 new_seconds * 1000
@@ -145,7 +145,7 @@ class GoogleSpeechRecognition {
 
     startContinuousRecognizing(option = {
         language: undefined,
-        seconds_to_stop_recognizing_on_no_speech: undefined,
+        secondsToStopRecognizingOnNoSpeech: undefined,
         callbackFullTranscript: undefined,
         callbackFinalPhraseTranscript: undefined,
         callbackInterimPhraseTranscript: undefined
@@ -164,10 +164,10 @@ class GoogleSpeechRecognition {
         speechRecognition.continuous = true;
         speechRecognition.interimResults = true;
         speechRecognition.lang = 'en-US';
-        let timer_to_stop_speech_recognition;
+        let timerToStopSpeechRecognition;
         this.#isRecognizing = true;
         
-        const seconds_to_stop_recognizing_on_no_speech = option.seconds_to_stop_recognizing_on_no_speech != undefined ? option.seconds_to_stop_recognizing_on_no_speech : 3;
+        const secondsToStopRecognizingOnNoSpeech = option.secondsToStopRecognizingOnNoSpeech != undefined ? option.secondsToStopRecognizingOnNoSpeech : 3;
         const callbackFullTranscript = option.callbackFullTranscript;
         const callbackFinalPhraseTranscript = option.callbackFinalPhraseTranscript;
         const callbackInterimPhraseTranscript = option.callbackInterimPhraseTranscript;
@@ -184,27 +184,27 @@ class GoogleSpeechRecognition {
         };
     
         speechRecognition.onresult = (event) => {
-            let final_transcript = '';
-            let interim_transcript = '';
+            let finalTranscript = '';
+            let interimTranscript = '';
             let isFinal = false;
 
             // Loop through the results from the speech recognition object.
             for (let i = event.resultIndex; i < event.results.length; ++i) {
                 // If the result item is Final, add it to Final Transcript, Else add it to Interim transcript
                 if (event.results[i].isFinal) {
-                    final_transcript += event.results[i][0].transcript;
-                    full_transcript += final_transcript + '. ';
+                    finalTranscript += event.results[i][0].transcript;
+                    full_transcript += finalTranscript + '. ';
                     isFinal = true;
-                    console.log(final_transcript);
+                    console.log(finalTranscript);
 
-                    if (callbackFinalPhraseTranscript) callbackFinalPhraseTranscript(final_transcript);
+                    if (callbackFinalPhraseTranscript) callbackFinalPhraseTranscript(finalTranscript);
 
-                    setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+                    setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
                 } else {
-                    interim_transcript += event.results[i][0].transcript;
-                    console.log(interim_transcript);
-                    if (callbackInterimPhraseTranscript) callbackInterimPhraseTranscript(interim_transcript);
-                    setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+                    interimTranscript += event.results[i][0].transcript;
+                    console.log(interimTranscript);
+                    if (callbackInterimPhraseTranscript) callbackInterimPhraseTranscript(interimTranscript);
+                    setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
                 }
             }
 
@@ -213,9 +213,9 @@ class GoogleSpeechRecognition {
         };
 
         function setTimerToStopSpeechRecognition(newSeconds) {
-            if (timer_to_stop_speech_recognition) clearInterval(timer_to_stop_speech_recognition);
+            if (timerToStopSpeechRecognition) clearInterval(timerToStopSpeechRecognition);
 
-            timer_to_stop_speech_recognition = setTimeout(
+            timerToStopSpeechRecognition = setTimeout(
                 () => {
                     if (callbackFullTranscript) callbackFullTranscript(full_transcript); 
                     // that.stopRecognizing();
@@ -232,7 +232,7 @@ class GoogleSpeechRecognition {
 
     startContinuousRecognizingTest(option = {
         language: undefined,
-        seconds_to_stop_recognizing_on_no_speech: undefined,
+        secondsToStopRecognizingOnNoSpeech: undefined,
         callbackFullTranscript: undefined,
         callbackFinalPhraseTranscript: undefined,
         callbackInterimPhraseTranscript: undefined
@@ -245,10 +245,10 @@ class GoogleSpeechRecognition {
         this.#speechRecognition.continuous = true;
         this.#speechRecognition.interimResults = true;
         this.#speechRecognition.lang = 'en-US';
-        let timer_to_stop_speech_recognition;
+        let timerToStopSpeechRecognition;
         this.#isRecognizing = true;
         
-        const seconds_to_stop_recognizing_on_no_speech = option.seconds_to_stop_recognizing_on_no_speech != undefined ? option.seconds_to_stop_recognizing_on_no_speech : 3;
+        const secondsToStopRecognizingOnNoSpeech = option.secondsToStopRecognizingOnNoSpeech != undefined ? option.secondsToStopRecognizingOnNoSpeech : 3;
         const callbackFullTranscript = option.callbackFullTranscript;
         const callbackFinalPhraseTranscript = option.callbackFinalPhraseTranscript;
         const callbackInterimPhraseTranscript = option.callbackInterimPhraseTranscript;
@@ -274,13 +274,13 @@ class GoogleSpeechRecognition {
                     final += event.results[i][0].transcript
                     if (callbackFinalPhraseTranscript) callbackFinalPhraseTranscript(final);
                     console.log('final: ' + final)
-                    setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+                    setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
                 } else {
                     interim += event.results[i][0].transcript
                     console.log('interim: ' + interim)
 
                     if (callbackInterimPhraseTranscript) callbackInterimPhraseTranscript(interim);
-                    setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+                    setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
                 }
             }
 
@@ -299,12 +299,12 @@ class GoogleSpeechRecognition {
 
             //         if (callbackFinalPhraseTranscript) callbackFinalPhraseTranscript(final_transcript);
 
-            //         setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+            //         setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
             //     } else {
             //         interim_transcript += event.results[i][0].transcript;
             //         console.log(interim_transcript);
             //         if (callbackInterimPhraseTranscript) callbackInterimPhraseTranscript(interim_transcript);
-            //         setTimerToStopSpeechRecognition(seconds_to_stop_recognizing_on_no_speech);
+            //         setTimerToStopSpeechRecognition(secondsToStopRecognizingOnNoSpeech);
             //     }
             // }
 
@@ -313,9 +313,9 @@ class GoogleSpeechRecognition {
         };
 
         function setTimerToStopSpeechRecognition(newSeconds) {
-            if (timer_to_stop_speech_recognition) clearInterval(timer_to_stop_speech_recognition);
+            if (timerToStopSpeechRecognition) clearInterval(timerToStopSpeechRecognition);
 
-            timer_to_stop_speech_recognition = setTimeout(
+            timerToStopSpeechRecognition = setTimeout(
                 () => {
                     if (callbackFullTranscript) callbackFullTranscript(full_transcript); 
                     that.stopRecognizing();
@@ -329,7 +329,7 @@ class GoogleSpeechRecognition {
 
     startRecognizingTest(option = {
         language: undefined,
-        seconds_to_stop_recognizing_on_no_speech: undefined,
+        secondsToStopRecognizingOnNoSpeech: undefined,
         callbackStart: undefined,
         callbackInterimTranscript: undefined, 
         callbackFinalTranscript: undefined,

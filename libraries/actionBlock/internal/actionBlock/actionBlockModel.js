@@ -545,19 +545,23 @@ class ActionBlockModel {
      * return added ActionBlock object or false if title is not valid or already exists.
     */
     add({
+            id,
             title,
             tags,
             action,
             content,
-            imageURL,
-            synonymGroups = [],
-            childrenGroups = []
+            imageURL
       }) {
         const that = this;
 
         const actionBlockToAdd = {};
         
-        actionBlockToAdd.id = IdGenerator.getCryptoUniqueIdForMap(this.#actionBlockById);
+        if (id === undefined) {
+            actionBlockToAdd.id = IdGenerator.getCryptoUniqueIdForMap(this.#actionBlockById);
+        } else {
+            actionBlockToAdd.id = id;
+        }
+
         actionBlockToAdd.title = getNormalizedTitle(title);
 
         const titleValidationInfo = getTitleValidationInfo(actionBlockToAdd.title); 
@@ -585,7 +589,11 @@ class ActionBlockModel {
 
         
         function getNormalizedTitle(initialTitle) {
-            let normalizedTitle = ''
+            if (initialTitle === undefined || initialTitle === null) {
+                initialTitle = '';
+            }
+
+            let normalizedTitle = '';
 
             const trimmedTitle = initialTitle.trim();
             normalizedTitle = trimmedTitle;
@@ -728,6 +736,7 @@ class ActionBlockModel {
 
     updateActionBlock(newTitle, tags, action, content, imageURL) {
         const originalTitle = this.actionBlockTitleBeforeUpdate;
+        const currentId = this.actionBlockIdCurrent; // Save id before nulling
 
         // Check new title validation.
         if (originalTitle.toUpperCase() != newTitle.toUpperCase()) {
@@ -753,6 +762,7 @@ class ActionBlockModel {
         
         const actionBlock =
         {
+            id: currentId,
             title: newTitle,
             tags: tags,
             action: action,
@@ -760,7 +770,7 @@ class ActionBlockModel {
             imageURL: imageURL
         };
 
-        const actionBlockCreationResult = this.add({ actionBlockToAdd: actionBlock });
+        const actionBlockCreationResult = this.add(actionBlock);
     
         if ( ! actionBlockCreationResult.isSuccess) {
             alert('ERROR! Action-Bclok hasn\'t been created.');
@@ -785,6 +795,7 @@ class ActionBlockModel {
     
     updateActionBlockByTitle(oldTitle, title, tags, action, content, imageURL) {
         const result = { isSuccess: true, message: '' };
+        const currentId = this.actionBlockIdCurrent?.id; // Save id before nulling
 
         // Check new title validation
         if (oldTitle.toLowerCase() != title.toLowerCase()) {
@@ -812,6 +823,7 @@ class ActionBlockModel {
         
         const actionBlock =
         {
+            id: currentId,
             title: title,
             tags: tags,
             action: action,
@@ -819,7 +831,7 @@ class ActionBlockModel {
             imageURL: imageURL
         };
 
-        const actionBlockCreationResult = this.add({ actionBlockToAdd: actionBlock });
+        const actionBlockCreationResult = this.add(actionBlock);
     
         if ( ! actionBlockCreationResult.isSuccess) {
             result.isSuccess = false;

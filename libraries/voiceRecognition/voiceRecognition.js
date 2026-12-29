@@ -1,7 +1,3 @@
-//  dropBoxMenu.addItem(element, textDropDownMenu, textRightDropDownMenu);
-
-const voiceRecognition = {};
-
 let final_speech_text = "";
 let continuos_speech_text = "";
 
@@ -40,19 +36,19 @@ const langs =
 ];
 
 
-let dropdown_select_language = document.getElementById("dropdown_select_language");
+let dropdownSelectLanguage = document.getElementById("dropdownSelectLanguage");
 
 let final_transcript = '';
 let recognizing = false;
 let ignore_onend;
 let start_timestamp;
 
-dropdown_select_language.addEventListener("click", function(e) {
+dropdownSelectLanguage.addEventListener("click", function(e) {
 	updateDialect();
 });
 
 for (let i = 0; i < langs.length; i++) {
-	dropdown_select_language.options[i] = new Option(langs[i][0], i);
+	dropdownSelectLanguage.options[i] = new Option(langs[i][0], i);
 }
 
 
@@ -61,12 +57,12 @@ updateDialect();
 //select_dialect.selectedIndex = 6;
 
 if(localStorage.getItem('i_language') != undefined) {
-	// console.log("LOAD from local storage: the last used language is: " + dropdown_select_language[localStorage.getItem('i_language')].text);
-	dropdown_select_language.selectedIndex = localStorage.getItem('i_language');
+	// console.log("LOAD from local storage: the last used language is: " + dropdownSelectLanguage[localStorage.getItem('i_language')].text);
+	dropdownSelectLanguage.selectedIndex = localStorage.getItem('i_language');
 }
 
 // retrieve the jQuery wrapped dom object identified by the selector '#mySel'
-let sel = $('#dropdown_select_language');
+let sel = $('#dropdownSelectLanguage');
 // assign a change listener to it
 sel.change(function(){ //inside the listener
 	// retrieve the value of the object firing the event (referenced by this)
@@ -81,7 +77,7 @@ function updateDialect() {
 		select_dialect.remove(i);
 	}
 	
-	let list = langs[dropdown_select_language.selectedIndex];
+	let list = langs[dropdownSelectLanguage.selectedIndex];
 
 	for (let i = 1; i < list.length; i++) {
 		select_dialect.options.add(new Option(list[i][1], list[i][0]));
@@ -149,14 +145,12 @@ if (!('webkitSpeechRecognition' in window)) {
 	};
 
 	recognition.onresult = function(event) {
-		let searchInputField = document.getElementById("searchInputField");
 		let interim_transcript = '';
 		
 		for (let i = event.resultIndex; i < event.results.length; ++i) {
 			if (event.results[i].isFinal) {
 				final_transcript += event.results[i][0].transcript;
 			} else {
-				//searchInputField.value += event.results[i][0].transcript;
 				interim_transcript += event.results[i][0].transcript;
 			}
 		}
@@ -173,7 +167,7 @@ if (!('webkitSpeechRecognition' in window)) {
 updateDialect();
 
 
-// let selected_language_user = dropdown_select_language.options[dropdown_select_language.selectedIndex].text;
+// let selected_language_user = dropdownSelectLanguage.options[dropdownSelectLanguage.selectedIndex].text;
 
 
 function linebreak(s) {

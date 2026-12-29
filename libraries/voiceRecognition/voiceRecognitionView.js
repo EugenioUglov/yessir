@@ -9,7 +9,7 @@ class VoiceRecognitionView {
     recognition = {};
 
     showSettings() {
-        $('#elements_for_voice_recognition_settings').show();
+        $('#elementsForVoiceRecognitionSettings').show();
     }
 
     bindClickBtnVoiceRecognition(handler) {
@@ -19,7 +19,7 @@ class VoiceRecognitionView {
     }
 
     bindClickDropdownSelectLanguage(handler) {
-        document.getElementById('dropdown_select_language').addEventListener('click', function(e) {
+        document.getElementById('dropdownSelectLanguage').addEventListener('click', function(e) {
             handler(event);
         });
     }

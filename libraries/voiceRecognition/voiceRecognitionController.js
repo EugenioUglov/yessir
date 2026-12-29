@@ -36,8 +36,7 @@ class VoiceRecognitionController {
             //     });
             // }
 
-            // function onFinalTranscript(final_transcript) {                   
-            //     searchInputField.style.color = 'black';
+            // function onFinalTranscript(final_transcript) {
             //     const last_character_final_transcript = final_transcript[final_transcript.length - 1];
 
             //     if (last_character_final_transcript === '.') {
@@ -66,24 +65,23 @@ class VoiceRecognitionController {
 
         this.view.bindClickBtnVoiceRecognition(onClickBtnVoiceRecognition);
 
-        //  dropBoxMenu.addItem(element, textDropDownMenu, textRightDropDownMenu);
         const voiceRecognition = {};
 
         let continuos_speech_text = "";
 
-        let dropdown_select_language = document.getElementById('dropdown_select_language');
+        let dropdownSelectLanguage = document.getElementById('dropdownSelectLanguage');
 
         let final_transcript = '';
         let recognizing = false;
         let ignore_onend;
         let start_timestamp;
 
-        dropdown_select_language.addEventListener('click', function(e) {
+        dropdownSelectLanguage.addEventListener('click', function(e) {
             updateDialect();
         });
 
         for (let i = 0; i < languages.length; i++) {
-            dropdown_select_language.options[i] = new Option(languages[i][0], i);
+            dropdownSelectLanguage.options[i] = new Option(languages[i][0], i);
         }
 
 
@@ -92,13 +90,13 @@ class VoiceRecognitionController {
         //select_dialect.selectedIndex = 6;
 
         if(localStorage.getItem('i_language') != undefined) {
-            // console.log('LOAD from local storage: the last used language is: ' +  dropdown_select_language[localStorage.getItem('i_language')].text);
+            // console.log('LOAD from local storage: the last used language is: ' +  dropdownSelectLanguage[localStorage.getItem('i_language')].text);
 
-            dropdown_select_language.selectedIndex = localStorage.getItem('i_language');
+            dropdownSelectLanguage.selectedIndex = localStorage.getItem('i_language');
         }
 
         // retrieve the jQuery wrapped dom object identified by the selector '#mySel'
-        let sel = $('#dropdown_select_language');
+        let sel = $('#dropdownSelectLanguage');
         // assign a change listener to it
         sel.change(function(){ //inside the listener
             // retrieve the value of the object firing the event (referenced by this)
@@ -113,7 +111,7 @@ class VoiceRecognitionController {
                 select_dialect.remove(i);
             }
             
-            let list = languages[dropdown_select_language.selectedIndex];
+            let list = languages[dropdownSelectLanguage.selectedIndex];
 
             for (let i = 1; i < list.length; i++) {
                 select_dialect.options.add(new Option(list[i][1], list[i][0]));
@@ -226,7 +224,6 @@ class VoiceRecognitionController {
             };
 
             recognition.onresult = function(event) {
-                let searchInputField = document.getElementById('searchInputField');
                 let interim_transcript = '';
 
                 for (let i = event.resultIndex; i < event.results.length; ++i) {
@@ -245,7 +242,7 @@ class VoiceRecognitionController {
 
         // Android works just with this result. PC works with this (final result) and continuos speech result.
         function onSpeechResult(speech_text) {
-            let selected_language_user = dropdown_select_language.options[dropdown_select_language.selectedIndex].text;
+            let selected_language_user = dropdownSelectLanguage.options[dropdownSelectLanguage.selectedIndex].text;
         }
 
 

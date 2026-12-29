@@ -28,10 +28,5 @@ class UnsplashImageSearcher {
     if (onDone != undefined) onDone(firstImage);
 
     return firstImage;
-
-    // Loop for 10 images.
-    // results.map((result) => {
-    //   console.log(result.urls.small);
-    // });
   }
 }

@@ -1278,6 +1278,7 @@
 
     openActionBlockSettingsById = (id) => {
       const actionBlock = this.#model.getActionBlockById(id);
+      console.log('openActionBlockSettingsById', actionBlock);
       yesSir.hashHandlers.openSettingsActionBlockPage(id);
       this.#model.actionBlockTitleBeforeUpdate = actionBlock.title;
       this.#model.actionBlockIdCurrent = id;

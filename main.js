@@ -162,7 +162,6 @@ let yesSir;
     arrayManager = yesSir.arrayManager;
 
     // Initialize Services.
-    const voiceRecognitionService = yesSir.voiceRecognitionService;
     const loaderController = yesSir.loaderController;
     const hashObserver = yesSir.hashObserver;
     const scrollController = yesSir.scrollController;

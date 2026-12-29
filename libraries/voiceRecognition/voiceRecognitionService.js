@@ -15,39 +15,6 @@ class VoiceRecognitionService {
     #view = new VoiceRecognitionView();
     #recognizer;
     #isRecognizing = false;
-      #languages =
-    [
-        ['English',         ['en-US', 'United States'],
-                            ['en-AU', 'Australia'],
-                            ['en-CA', 'Canada'],
-                            ['en-IN', 'India'],
-                            ['en-NZ', 'New Zealand'],
-                            ['en-ZA', 'South Africa'],
-                            ['en-GB', 'United Kingdom']],
-        ['Italiano',        ['it-IT', 'Italia'],
-                            ['it-CH', 'Svizzera']],
-        ['Español',         ['es-AR', 'Argentina'],
-                            ['es-BO', 'Bolivia'],
-                            ['es-CL', 'Chile'],
-                            ['es-CO', 'Colombia'],
-                            ['es-CR', 'Costa Rica'],
-                            ['es-EC', 'Ecuador'],
-                            ['es-SV', 'El Salvador'],
-                            ['es-ES', 'España'],
-                            ['es-US', 'Estados Unidos'],
-                            ['es-GT', 'Guatemala'],
-                            ['es-HN', 'Honduras'],
-                            ['es-MX', 'México'],
-                            ['es-NI', 'Nicaragua'],
-                            ['es-PA', 'Panamá'],
-                            ['es-PY', 'Paraguay'],
-                            ['es-PE', 'Perú'],
-                            ['es-PR', 'Puerto Rico'],
-                            ['es-DO', 'República Dominicana'],
-                            ['es-UY', 'Uruguay'],
-                            ['es-VE', 'Venezuela']],
-        ['Pусский',         ['ru-RU']],
-    ];
 
     showSettings() {
         this.view.showSettings();
@@ -72,8 +39,7 @@ class VoiceRecognitionService {
             });
         }
 
-        function onFinalTranscript(finalTranscript) {                   
-            searchInputField.style.color = 'black';
+        function onFinalTranscript(finalTranscript) {
             const lastCharacterFinalTranscript = finalTranscript[finalTranscript.length - 1];
 
             if (lastCharacterFinalTranscript === '.') {
