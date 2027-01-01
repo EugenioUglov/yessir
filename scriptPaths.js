@@ -33,7 +33,6 @@
     "./libraries/voiceRecognition/voiceRecognitionService.js",
     "./libraries/voiceRecognition/voiceRecognitionModel.js",
     "./libraries/voiceRecognition/voiceRecognitionView.js",
-    "./libraries/voiceRecognition/voiceRecognitionController.js",
     
     "./libraries/dataStorage/dataStorageView.js",
     "./libraries/dataStorage/dataStorageController.js",

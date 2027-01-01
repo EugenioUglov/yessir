@@ -7,10 +7,14 @@ class NoteController {
 
     actionBlockController;
     openNoteHandler;
-    closeHandler;
+    #onNoteCloseHandler;
 
     #view;
     #displayedElements = [];
+    
+    bindOnNoteCloseHandler(handler) {
+        this.#onNoteCloseHandler = handler;
+    }
 
 
     setCommandInputFieldWithCommandObjects() {
@@ -90,8 +94,7 @@ class NoteController {
 
     close = () => {
         this.#view.close();
-
-        yesSir.hashHandlers.setHashMainPrevious();
+        this.#onNoteCloseHandler?.();
     };
 
     bindViewEvents() {

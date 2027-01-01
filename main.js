@@ -85,6 +85,13 @@ class YesSir {
         }
       );
 
+      this.noteController.bindOnNoteCloseHandler(() => {
+        yesSir.commandInputField.hideCommandInput();
+        $('.btn_open_settings_actionBlock').hide();
+        $('.btn_open_command_palette').hide();
+        yesSir.hashHandlers.setHashMainPrevious();
+      });
+
       this.bottomInfoPanel = await BottomInfoPanelBootstrapper.create(
         {
           targetId: 'bottomInfoPanelContainer'
@@ -130,7 +137,7 @@ class YesSir {
       );
 
       this.hashObserver.onStartHandleHash = () => {
-        yesSir.commandInputField.hideCommandInput();
+        this.commandInputField.hideCommandInput();
         this.search.hide();
       };
 
@@ -154,21 +161,16 @@ let yesSir;
 
   async function onYesSirLoaded() {
     const buttonActivityView = new ButtonActivityView();
-    yesSir.loaderController.startLoading();
-
-    // Initialize Libraries.
-    const observable = yesSir.observable;
-    dropdownManager = yesSir.dropdownManager;
-    arrayManager = yesSir.arrayManager;
-
+    
     // Initialize Services.
     const loaderController = yesSir.loaderController;
     const hashObserver = yesSir.hashObserver;
     const scrollController = yesSir.scrollController;
     const actionBlockController = yesSir.actionBlockController;
-    const textManager = yesSir.textManager;
 
     yesSir.noteController.actionBlockController = actionBlockController;
+
+    loaderController.startLoading();
 
     yesSir.noteController.setCommandInputFieldWithCommandObjects();
     

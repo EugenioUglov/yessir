@@ -1,19 +1,5 @@
 class NoteView {
     showInfo(content, title, isHTML) {
- 
-        // $('.btn_open_settings_actionBlock').show();
-
-        // Title text.
-        // const titleHTML = '<div class="center" style="font-size: 30px"><b>' + title + '</div></b><br><br>';
-        const titleHTML = '<div class="" style="font-size: 30px"><b>' + title + '</div></b><br><br>';
-
-        // $('#content_executed_from_actionBlock').find('.title').val(title);
-        // content text.
-        const contentHTML = '<div class="text_info"></div>';
-        // const contentHTML = '<div class="info">' + content + '</div>';
-        
-       // let content_to_show = '';
-       // content_to_show = titleHTML + contentHTML;
         $('#content_executed_from_actionBlock').find('.title').html(title);
     
         const showContentOnPage = function(content, isHTML = false) {
@@ -21,9 +7,6 @@ class NoteView {
             $('.btn_open_command_palette').show();
             $('#content_executed_from_actionBlock').show();
             
-            //document.getElementById('actionBlocks_page').style.display = "none";
-            
-        
             // Append title and html elements.
             //document.getElementById('content_executed_from_actionBlock').innerHTML = content_to_show;
             // $('#content_executed_from_actionBlock').find('.content').show();
@@ -37,16 +20,8 @@ class NoteView {
                 // return text.replace(urlRegex, '<a href="$1">$1</a>')
             }
 
-            // if (isHTML) {
-                $('#content_executed_from_actionBlock').find('.content').css('white-space', 'pre-wrap');
-                $('#content_executed_from_actionBlock').find('.content').html(getContentWithHighlightedURLs(content));
-            // }
-            // else {
-            //     $('#content_executed_from_actionBlock').find('.content').css('white-space', 'pre-wrap');
-            //     // this.textManager.getConvertedTextToHTML(content);
-            //     $('#content_executed_from_actionBlock').find('.content').text(content);
-            // }
-        
+            $('#content_executed_from_actionBlock').find('.content').css('white-space', 'pre-wrap');
+            $('#content_executed_from_actionBlock').find('.content').html(getContentWithHighlightedURLs(content));
             $('#content_executed_from_actionBlock').find('.content').show();
         }
     
@@ -79,9 +54,7 @@ class NoteView {
         for (const buttonClose of buttonsClose) {
             $(buttonClose).on('click', () => {
                 that.close();
-                yesSir.commandInputField.hideCommandInput();
-                $('.btn_open_settings_actionBlock').hide();
-                $('.btn_open_command_palette').hide();
+
                 handler(); 
             });
         }

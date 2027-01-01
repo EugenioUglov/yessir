@@ -1,9 +1,9 @@
 class DialogWindow {
-    confirmAlert(text, callBackOk, onCancel) {
-        const is_confirmed = confirm(text);
+    confirmAlert(text, onOk, onCancel) {
+        const isConfirmed = confirm(text);
         
-        if (is_confirmed == true) {
-            callBackOk();
+        if (isConfirmed == true) {
+            onOk();
         } else {
             onCancel();
         }
