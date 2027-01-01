@@ -29,15 +29,6 @@ class NoteView {
 
         $('.note_title').show();
         
-        $('#showJustContentButton').on('click', () => {
-            $('.note_title').hide();
-            $("button").each(function (index) {
-                $(this).hide();
-            });
-            $('#btn_close').show();
-            $('.btn_open_command_palette').show();
-        });
-        $('#showJustContentButton').show();
 
         $('.btn_open_command_palette').show();
 
@@ -75,7 +66,6 @@ class NoteView {
         $('#btn_close').hide();
         $('.btn_open_command_palette').hide();
         $('#btn_back').hide();
-        $('#showJustContentButton').hide();
     }
 
     clearAllInputElements() {
