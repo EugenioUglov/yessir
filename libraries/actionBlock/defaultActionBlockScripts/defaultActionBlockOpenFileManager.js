@@ -211,7 +211,7 @@
             }
 
             $input.off('change').on('change', (event) => {
-                yesSir.fileManager.uploadFile(event, onFileLoaded);
+                yesSir.fileManager.uploadFile({ event, onFileLoaded });
 
                 function onFileLoaded(content_of_file) {
                     if (content_of_file === undefined || content_of_file === null || content_of_file === '') {

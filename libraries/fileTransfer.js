@@ -1,11 +1,11 @@
-class FileManager {
-    downloadFile = function(content, fileName, extension = '.txt') {
+class FileTransfer {
+    downloadFile = function({ content, fileName, extension = '.txt' }) {
         // Encode spec symbols
-        const encoded_content = encodeURIComponent(content);
+        const encodedContent = encodeURIComponent(content);
     
         const element = document.createElement('a');
       
-        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encoded_content);
+        element.setAttribute('href', 'data:text/plain;charset=utf-8,' + encodedContent);
         element.setAttribute('download', fileName + extension);
       
         element.style.display = 'none';
@@ -14,7 +14,7 @@ class FileManager {
         document.body.removeChild(element);
     }
 
-    async uploadFile(event, onFileLoadedCallback) {
+    async uploadFile({ event, onFileLoaded }) {
         const { StringManipulator } = await import(
             "https://cdn.jsdelivr.net/npm/@eugeniouglov/string-manipulator/+esm"
         );
@@ -37,7 +37,7 @@ class FileManager {
             toSymbol = '%';
             decodedTextFromFile = stringManipulator.replaceSymbols(decodedTextFromFile, fromSymbol, toSymbol);
     
-            onFileLoadedCallback(decodedTextFromFile);
+            onFileLoaded(decodedTextFromFile);
         }
     }
 }

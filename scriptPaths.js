@@ -13,7 +13,7 @@
 
     // "./libraries/inputFieldWithSuggestions.js",
     // "./libraries/mapDataStructure.js",
-    "./libraries/fileManager.js",
+    "./libraries/fileTransfer.js",
     "./libraries/dialogWindow.js",
     "./libraries/dropdownManager.js",
     "./libraries/arrayManager.js",

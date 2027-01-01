@@ -40,7 +40,7 @@ class YesSir {
 
       this.textManager = new StringManipulator();
 
-      this.fileManager = new FileManager();
+      this.fileManager = new FileTransfer();
 
 
       this.speakerManager = new TextToSpeechSynthesizer();

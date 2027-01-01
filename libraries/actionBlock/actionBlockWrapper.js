@@ -185,7 +185,7 @@ class ActionBlockWrapper {
         }
     
         // !!!
-        // this.fileManager.downloadFile(content, file_name, extension);
+        // this.fileManager.downloadFile({ content, fileName: file_name, extension });
     };
 
     deleteAllActionBlocks() {

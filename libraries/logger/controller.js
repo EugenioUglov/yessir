@@ -26,16 +26,16 @@ class LogsController {
 
   async downloadLogs() {
     if (this.#fileManager === undefined) {
-      this.#fileManager = new FileManager();
+      this.#fileManager = new FileTransfer();
     }
 
     const dataForFile = await this.#model.getDataForFile();
     
-    this.#fileManager.downloadFile(
-      dataForFile.content,
-      dataForFile.name,
-      dataForFile.extension
-    );
+    this.#fileManager.downloadFile({
+      content: dataForFile.content,
+      fileName: dataForFile.name,
+      extension: dataForFile.extension
+    });
   }
 
   showContainerWithLogs() {
